@@ -1,0 +1,8 @@
+{
+  "rank_rtol": 1e-08,
+  "distinct_panels": 3236,
+  "full_rank": 45,
+  "direct_regression_max_error": 3.3804461452291434e-09,
+  "first_permutation_direct_regression_max_error": 4.567768385754789e-09,
+  "seconds": 145.8773833749583
+}

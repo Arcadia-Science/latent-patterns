@@ -1,10 +1,10 @@
 # Manuscript and source reconciliation
 
-The supplied text is preserved in `manuscript/results_draft_2026-12-11.txt`. These are recommendations, not silent edits.
+The working draft is in `manuscript/results_draft_2026-12-11.txt`. Commit `eefcf91` preserves the supplied draft and the original design.
 
-1. **Benchmark family:** the threshold 5.34 is correct, but its search family is 78 nonconstant columns (79 supplied), not only the 50 displayed measurements. State the full family in Methods. A new 50-only calibration would be a new analysis requiring updates to numbers and figures.
-2. **Acquisition scenario:** the benchmark/development figures use ideal extensions, whereas Figure 7A uses limited acquisition for the 13 extensions. State this at the panel transition; do not present it as the same acquisition comparison.
-3. **Cohort overlap:** developmental replicates and coarse acquisition reuse C2/E1 organisms; the n250 subsets are paired. Do not count these as independent validations.
+1. **Benchmark family:** the revised analysis uses 49 variable assays among the 50 manuscript measurements, with 999 shared permutations.
+2. **Acquisition:** the benchmark, developmental and random-panel studies use the same baseline 37 and ideal 13 assays.
+3. **Cohort pairing:** the Results identify the developmental n=250 subsets reused for coarse acquisition and the held-out population as the prediction unit.
 4. **Figure numbering:** the draft still cites earlier Figure 2/3/4/5 numbering and placeholders. The supplied artwork is now 1=tissue/model, 2=assay cartoon, 3=distributions, 4=mapping heatmap, 5=LOD/sample size, 6=development, 7=complementarity, 8=coarse acquisition.
 5. **Figure 7B:** the text says genotype differences are apparent; the current scatter no longer encodes genotype. Describe removal of shared variation here and cite C/D for detection evidence.
 6. **Small wording repairs:** the removal-rate parameter is missing μ in parentheses; “mean V lost detection” should specify the a locus; remove “ADD MORE UNPACKING” and unresolved panel placeholders.

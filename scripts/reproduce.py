@@ -2,9 +2,11 @@
 No simulations or new permutation searches are launched by this entry point.
 """
 from pathlib import Path
-import csv,json,argparse,re
+import csv,json,argparse,re,sys
 import numpy as np
 R=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(R))
+from workflows.benchmark_calibration import paper_scan
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--from-seed',action='store_true');args=parser.parse_args()
 FRESH=R/'build/from_seed';B=FRESH/'paper' if args.from_seed else R/'build';B.mkdir(parents=True,exist_ok=True)
 def raw(path):
@@ -31,13 +33,14 @@ def write(name,rows):
  with open(B/name,'w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 def check(x,y):np.testing.assert_allclose(x,y,rtol=1e-9,atol=1e-9)
 D=read(R/'definitions/categories.csv');NAMES=[r['measurement'] for r in D];assert len(NAMES)==50
-# Benchmark: retain the original full calibration family, then select the paper's 50.
-z=np.load(raw('benchmark/mapping.npz'));names=z['names'].tolist();ix=[names.index(k if k in names else 'ideal_'+k) for k in NAMES];L=z['lod'][MARKERS][:,ix].T
+# The publication family contains the 50 displayed assays (49 variable).
+z=paper_scan(np.load(raw('benchmark/mapping.npz')),NAMES)
+L=z['lod'][MARKERS].T
 null=z['permutation_maxima'].max(1);P=np.ones_like(L)
 for j in range(50):
  for k in range(6):
   if np.isfinite(L[j,k]):P[j,k]=(1+(null>=L[j,k]).sum())/(len(null)+1)
-assert np.isfinite(L).sum()==294;assert (P<=.05).sum(0).tolist()==[32,24,40,37,6,11]
+assert np.isfinite(L).sum()==294;assert (P<=.05).sum(0).tolist()==[32,24,40,37,7,11]
 write('benchmark_mapping.csv',[dict(id=j+1,measurement=NAMES[j],locus=l,lod=L[j,k],adjusted_p=P[j,k],detected=int(P[j,k]<=.05)) for j in range(50) for k,l in enumerate(LOCI)])
 y=read(raw('benchmark/extended50_ideal.csv'));cv=np.array([float(r['u_cv']) for r in y]);assert len(y)==1000
 summary={'benchmark':dict(n=1000,estimable_pairs=294,calibration_columns=int(z['variable'].sum()),threshold=float(z['joint_threshold']),locus_counts=dict(zip(LOCI,(P<=.05).sum(0).tolist())),lod_quantiles=np.nanquantile(L,[0,.25,.5,.75,1]).tolist(),cv_quantiles=np.quantile(cv,[0,.25,.5,.75,1]).tolist())}
@@ -81,11 +84,17 @@ old=read(R/'evidence/measurement-recovery-replicate-variability/measurement_summ
 for r in records:
  o=next(o for o in old if int(o['n'])==r['n'] and o['measurement']==r['measurement']);check([r['mean_recovered'],r['sd_recovered']],[float(o['mean_recovered']),float(o['sd_recovered'])])
 # Panel curves: panel-specific permutation maxima, not a max over the whole menu.
-panel_sizes=[*range(1,11),*range(15,51,5)];panelrows=[]
+panel_config=json.loads((R/'configs/panel_recovery.json').read_text())
+panel_sizes=panel_config['sizes'];panelrows=[]
 for arch in range(1,4):
  for rep in [0,1]:
-  with np.load(raw(f'panels/independent_{arch}_{rep}/curve.npz')) as a:
-   lod=a['causal_lod'];null=a['null_maxima'];det=np.stack([(1+(null>=ll).sum(0))/1000<=.05 for ll in lod])
+  name=f'independent_{arch}_{rep}'
+  path=raw(f'panels/{name}/curve.npz') if args.from_seed else R/f'evidence/panels/ideal/{name}.npz'
+  with np.load(path) as a:
+   counts=a['exceedances']
+   assert counts.shape==(len(LOCI),panel_config['orderings'],len(panel_sizes))
+   assert counts.max()<=panel_config['permutations']
+   det=(1+counts)/(1+panel_config['permutations'])<=panel_config['alpha']
    for j,size in enumerate(panel_sizes):panelrows.append(dict(architecture=f'independent_{arch}',replicate=rep,size=size,recovery=float(det[:,:,j].mean())))
 write('panel_population_curves.csv',panelrows)
 curves=[]
@@ -93,8 +102,6 @@ for size in panel_sizes:
  archmeans=[np.mean([r['recovery'] for r in panelrows if r['size']==size and r['architecture']==f'independent_{a}']) for a in range(1,4)]
  curves.append(dict(size=size,recovery=float(np.mean(archmeans)),min_architecture=float(min(archmeans)),max_architecture=float(max(archmeans))))
 write('panel_curves.csv',curves);summary['panel_recovery']={str(r['size']):r['recovery'] for r in curves}
-old=read(R/'evidence/panels/family_curves.csv')
-for r in curves:check(r['recovery'],float(next(o for o in old if o['family']=='independent' and int(o['size'])==r['size'])['recovery']))
 # Dv: exact marker is architecture-specific, not the benchmark's marker index.
 protocol=json.loads((R/'evidence/dv-complementarity-mechanism/protocol.json').read_text());arch=protocol['architectures'][0];marker=arch['markers'][int(np.flatnonzero(np.asarray(arch['B'])[:,5])[0])]
 fresh=[]

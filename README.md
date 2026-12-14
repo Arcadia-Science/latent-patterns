@@ -1,6 +1,6 @@
 # Pattern QTL: paper reproducibility package
 
-A focused working codebase for the results draft supplied on 11 December 2026. The codebase preserves the observations and original calibration families underlying Figures 1–8, and adds portable commands that recompute the principal numerical results. It does not silently replace historical analyses with newly calibrated ones.
+This package reproduces the manuscript results from frozen observations or from simulation seeds. The current analysis uses the 50 manuscript assays for benchmark calibration and the same acquisition settings for the random-panel experiment. The original analysis is preserved at Git commit `eefcf91`.
 
 ## Quick start
 
@@ -33,7 +33,7 @@ The first compiles the frozen C solver, reproduces a saved organism, and exercis
 
 This regenerates the original benchmark, all 20 developmental populations, the six random-panel populations, the Dv pilot/confirmation/background experiments, and the coarse-graining and parameter-prediction results. It then rebuilds the paper summaries and scientific plots. All 50 measurements are included. The interface is Python; a local C compiler builds the numerical kernels. No R installation or historical repository is required at runtime.
 
-Runs checkpoint under `build/from_seed/` and resume by repeating the command. See [the full pipeline guide](docs/full_pipeline.md) for dependencies, calibration families, numerical precision, storage and individual-stage commands. Use `python scripts/validation_status.py` for the current validation status; it explicitly distinguishes completed studies from pending ones. The complete run has passed: all 20 developmental populations, the benchmark, random panels, Dv studies, coarse-graining, eight parameter refits, and all 13 manuscript tables. See [the full validation report](docs/full_validation.md).
+Runs checkpoint under `build/from_seed/` and resume by repeating the command. See [the full pipeline guide](docs/full_pipeline.md) for dependencies, calibration families, numerical precision, storage and individual-stage commands. Use `python scripts/validation_status.py` for the current validation status; it explicitly distinguishes completed studies from pending ones. The complete run has passed: all 20 developmental populations, the benchmark, random panels, Dv studies, coarse-graining, eight parameter refits, and all 13 manuscript tables. See [the December 14 design validation](docs/design_revision.md) and [the December 11 baseline report](docs/full_validation.md).
 
 The quick commands above remain useful when you only want to regenerate summaries and plots from the collected observations. They do not launch expensive simulations.
 
@@ -46,12 +46,12 @@ The quick commands above remain useful when you only want to regenerate summarie
 - `scripts/`: portable paper-summary, figure and validation entry points.
 - `analyses/`: existing coarse-acquisition and parameter-recovery workflows, retained with their original READMEs. Use the new wrappers for a paper-only run; some historical entry points also produce exploratory outputs or write into `evidence/`.
 - `provenance/`: SHA-256 collection manifest and original source snapshots. Historical sources are NOT the supported command interface: some retain external paths and dependencies.
-- `figures/reference/`: supplied Figures 1–6 and the latest approved Figures 7–8, including editable vector files where available. Fonts are not redistributed.
+- `figures/current/`: revised data figures for Figures 4, 5 and 7. `figures/reference/` holds the supplied December 11 artwork for Figures 7 and 8.
 - `configs/`, `pipeline/` and `workflows/`: frozen configurations and checkpointed from-seed study workflows.
 
 ## Important boundaries
 
-The benchmark mapping threshold (5.340611710844237) was calibrated over **78 nonconstant columns out of 79**, from which the paper displays 50. Retaining the extra columns is necessary to reproduce this calibration, not an expansion of manuscript scope. Development uses a different family: genome × 50 measurements × 25 ages. Panel-size curves use panel-specific genome-wide calibration. Dv confirmation, Dv background intervention and coarse acquisition each use their own correction family. See `docs/cohorts_and_calibration.csv`.
+The benchmark calibrates over all genome markers and the 49 nonconstant assays among the 50 in Table 1. The 1×1 image-contrast control is constant. Development uses a different family: genome × 50 measurements × 25 ages. Panel-size curves use the same 37 baseline and 13 ideal-extension assays, with genome-wide calibration for each panel. Dv confirmation, Dv background intervention and coarse acquisition each use their own correction family. See `docs/cohorts_and_calibration.csv`.
 
 The 20 developmental populations and the coarse-acquisition cohort share underlying organisms; the latter uses n=250 subsets. Population sizes are nested, ages repeated, and acquisition conditions paired. These are not independent cohorts or replicates. Architecture-level panel summaries have three architecture draws, with two populations each.
 
@@ -63,4 +63,4 @@ For exploratory work, see [data access examples](docs/data_access.md). `requirem
 
 Raw arrays are present locally and intentionally ignored by Git. Do not accidentally commit the ~0.9 GB data collection. Checksums and source locations are in `provenance/collection_manifest.csv`. Before public release, provide a data archive/DOI and a portable fetch command; no remote archive has been created. Original absolute paths in the provenance ledger are audit records, not runtime dependencies of the new scripts.
 
-The manuscript draft is copied verbatim. No scientific conclusions or supplied artwork were overwritten. Repository-wide license, author list, citation metadata and public archival destination require author decisions.
+The working Results text includes the revised benchmark, Figure 7A, and Figure 8 cohort description. Current data figures are regenerated by `scripts/figures.py`; the artwork in `figures/reference/` predates the design revision. Repository-wide license, author list, citation metadata and public archival destination require author decisions.

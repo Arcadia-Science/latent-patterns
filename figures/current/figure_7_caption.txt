@@ -1,0 +1,9 @@
+Combining measurements changes causal-locus recovery.
+
+(A) Joint mapping of random panels drawn from the 50 benchmark assays. The 13 extended assays use ideal acquisition. Each of three independent-effect architectures contributed two populations of 250 individuals. The line shows mean recovery across architectures, and shading spans the three architecture means. We used 200 shared random orderings and 999 genome-wide permutations for each panel. The full panel is unique within each population.
+
+(B) Individual mean U and green reflectance from the pilot population before and after subtracting the fitted linear dependence of green reflectance on mean U. The coefficient was fixed for subsequent tests.
+
+(C) Counts of ten fresh populations detecting Dᵥ from each readout or the joint pair, using a shared correction across the genome and four tests.
+
+(D) Counts of 20 matched population sets detecting Dᵥ as the genetic effects on b and μ were scaled together. Environmental contributions were retained. Calibration covered all markers, four multipliers, and four tests.

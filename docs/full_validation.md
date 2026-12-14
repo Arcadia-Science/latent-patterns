@@ -1,4 +1,8 @@
-# Full from-seed validation — 11 December 2026
+# From-seed validation
+
+The December 11 report below describes the archived baseline at commit `eefcf91`. For the current benchmark and Figure 7A see [the revised design validation](design_revision.md).
+
+## Baseline run, 11 December 2026
 
 The manuscript-scoped Python/C workflow completed on the local Python 3.12 environment. It regenerated inputs and recalculated analyses before comparing them with archived evidence.
 

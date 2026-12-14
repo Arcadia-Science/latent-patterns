@@ -33,7 +33,7 @@
   "permutations": 999,
   "permutation_seed": 2028150001,
   "alpha": 0.05,
-  "acquisition": "limited",
+  "acquisition": "ideal",
   "architectures": [
     {
       "name": "independent_1",

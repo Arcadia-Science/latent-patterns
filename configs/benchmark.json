@@ -8,8 +8,8 @@
   "extension_noise_seed": 492107,
   "permutation_seed": 773819,
   "permutations": 999,
-  "calibration_columns": 79,
-  "nonconstant_columns": 78,
+  "calibration_columns": 50,
+  "nonconstant_columns": 49,
   "alpha": 0.05,
   "example_indices": [354, 284, 892, 345, 471, 181]
 }

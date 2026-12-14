@@ -44,12 +44,12 @@ for row,j in enumerate(ordered):
  a.imshow(H[row:row+1],extent=(0,1,row+.5,row-.5),aspect='auto',cmap=LinearSegmentedColormap.from_list('category',[BG,catcolors[D[j]['category']]]),norm=PowerNorm(.5,vmin=0,vmax=1))
 a.set(ylim=(49.5,-.5),yticks=range(50),yticklabels=[f'{j+1:02} {labels[names[j]]}' for j in ordered],xlabel='Measurement value scaled to its observed range');a.tick_params(axis='y',labelsize=9);f.text(.5,.01,'Color: bin frequency relative to each row peak; square-root scaling. Constant row is gray.',ha='center',fontsize=9);f.subplots_adjust(left=.30,bottom=.07);save(f,'figure3_distributions')
 # Figure4: calibrated benchmark mapping.
-r=read(B/'benchmark_mapping.csv');M=np.array([[float(next(x for x in r if x['measurement']==names[j] and x['locus']==l)['lod']) for l in LOCI] for j in ordered]);P=np.array([[float(next(x for x in r if x['measurement']==names[j] and x['locus']==l)['adjusted_p']) for l in LOCI] for j in ordered]);f,(a,b)=plt.subplots(1,2,figsize=(12,15),gridspec_kw={'width_ratios':[5,1]},sharey=True);im=a.imshow(M,aspect='auto',norm=LogNorm(.02,700),cmap='viridis');yy,xx=np.where(P<=.05);a.scatter(xx,yy,fc='white',ec='#484B50',s=15,lw=.5);a.set(xticks=range(6),xticklabels=LOCI,yticks=range(50),yticklabels=[f'{j+1:02} {labels[names[j]]}' for j in ordered],xlabel='Locus affecting parameter');a.tick_params(axis='y',labelsize=9);b.barh(range(50),(P<=.05).sum(1),color=[catcolors[D[j]['category']] for j in ordered]);b.set(xlim=(0,6),xticks=[0,3,6],xlabel='Loci detected');f.colorbar(im,ax=[a,b],label='LOD',fraction=.025);f.subplots_adjust(left=.30);save(f,'figure4_mapping')
+r=read(B/'benchmark_mapping.csv');M=np.array([[float(next(x for x in r if x['measurement']==names[j] and x['locus']==l)['lod']) for l in LOCI] for j in ordered]);P=np.array([[float(next(x for x in r if x['measurement']==names[j] and x['locus']==l)['adjusted_p']) for l in LOCI] for j in ordered]);f,(a,b)=plt.subplots(1,2,figsize=(12,15),gridspec_kw={'width_ratios':[5,1]},sharey=True,layout='constrained');im=a.imshow(M,aspect='auto',norm=LogNorm(.02,700),cmap='viridis');yy,xx=np.where(P<=.05);a.scatter(xx,yy,fc='white',ec='#484B50',s=15,lw=.5);a.set(xticks=range(6),xticklabels=LOCI,yticks=range(50),yticklabels=[f'{j+1:02} {labels[names[j]]}' for j in ordered],xlabel='Locus affecting parameter');a.tick_params(axis='y',labelsize=9);b.barh(range(50),(P<=.05).sum(1),color=[catcolors[D[j]['category']] for j in ordered]);b.set(xlim=(0,6),xticks=[0,3,6],xlabel='Loci detected');f.colorbar(im,ax=[a,b],label='LOD',fraction=.025);save(f,'figure4_mapping')
 # Figure5: LOD strength and population-size dependence.
 f,axs=plt.subplots(1,3,figsize=(16,5),layout='constrained');rng=np.random.default_rng(7)
 for k,l in enumerate(LOCI):
  v=M[:,k];v=v[np.isfinite(v)];axs[0].scatter(k+rng.uniform(-.18,.18,len(v)),v,s=15,color='#8F8885');q=np.quantile(v,[.25,.5,.75]);axs[0].plot([k,k],q[[0,2]],color='black');axs[0].plot([k-.1,k+.1],[q[1]]*2,color='black')
-axs[0].set(yscale='log',xticks=range(6),xticklabels=LOCI,ylabel='LOD');axs[0].axhline(5.340611710844237,color='black',ls='--')
+axs[0].set(yscale='log',xticks=range(6),xticklabels=LOCI,ylabel='LOD');axs[0].axhline(json.loads((B/'paper_numbers.json').read_text())['benchmark']['threshold'],color='black',ls='--')
 r=read(B/'measurement_recovery.csv');sizes=[100,250,500,1000]
 for name in names:
  rr=[next(x for x in r if x['measurement']==name and int(x['n'])==n) for n in sizes];axs[1].plot(sizes,[float(x['mean_recovered']) for x in rr],color='#D1D9DD',lw=.7)
@@ -78,7 +78,7 @@ r=read(B/'dv_fresh.csv');ts=['U','green','joint','residual'];a=axs[1,0];a.bar(ra
 r=read(B/'dv_background_summary.csv');a=axs[1,1]
 for test,col in [('green','#8F8885'),('joint','#5088C5'),('residual','#7A77AB')]:
  rr=[x for x in r if x['test']==test];a.plot([float(x['scale']) for x in rr],[int(x['detected_populations']) for x in rr],color=col,label=test,marker='o')
-a.set(xlabel='b and μ genetic-effect multiplier',ylabel='Populations detecting Dv / 20');a.legend(frameon=False);save(f,'figure7_complementarity')
+a.set(xlabel='b and μ genetic-effect multiplier',ylabel='Populations detecting Dv / 20',ylim=(0,20),yticks=[0,5,10,15,20],xticks=[0,.5,1,2]);a.legend(frameon=False);letters([axs[0,0],sub,axs[1,0],axs[1,1]]);save(f,'figure7_complementarity')
 # Figure8: same illustrative tissue, same acquisition widths, distinct inference targets.
 f,axs=plt.subplots(2,2,figsize=(12,10),layout='constrained');a=axs[0,0];a.axis('off');widths=[1,2,4,5,8,10,20,40];idx=list(z['individual_ids']).index('F2_0346');u0,v0=z['fields'][idx,-1].astype(float);maximum=(u0*u0*v0)[mask].max();cm=LinearSegmentedColormap.from_list('moment',[BG,'#484B50'])
 for j,w in enumerate(widths):

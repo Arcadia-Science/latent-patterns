@@ -10,7 +10,7 @@ After creating the Python 3.12 environment and installing `requirements.txt`:
 
 This command runs the benchmark, developmental cohort, random-panel experiment, Dv case study, coarse-graining case study, numerical summaries, comparison of all 13 manuscript tables, and scientific plots. No R installation is used. A local C compiler builds the numerical kernels; the orchestration and analysis interface is Python.
 
-Outputs remain under `build/from_seed/`, separate from the archived reference results and approved Illustrator artwork. Repeating the command reuses intact completed stages. Do not run two pipeline processes against the same output directories concurrently.
+Outputs remain under `build/from_seed/`, separate from the archived reference results and approved Illustrator artwork. Repeating the command reuses intact completed stages. When upgrading a December 11 checkout, move the previous `build/from_seed/benchmark` and `build/from_seed/panels` directories aside before regenerating those two studies. Do not run two pipeline processes against the same output directories concurrently.
 
 ## Dependency graph
 
@@ -42,9 +42,9 @@ For a developmental subset, use `scripts/development_cohort.py --start 2 --end 5
 
 ## Calibration and numerical paths
 
-- Benchmark: preserve all 79 historical columns, 78 nonconstant, when calculating the threshold; display the selected 50. Its added assays start from the original float64 endpoint, whereas its baseline images use float32 fields. Dense history is a separately sampled numerical trajectory, as in the original workflow.
+- Benchmark: use all 50 manuscript measurements; 49 vary. For each shared permutation take the maximum over those 49 genome-wide maxima. The archive retains individual maxima, allowing the archived-data path to make the same selection by measurement name. Its added assays start from the original float64 endpoint, whereas its baseline images use float32 fields. Dense history is a separately sampled numerical trajectory, as in the original workflow.
 - Development: each sample size uses a genome × measurement × age maximum, with its own seeded 999 permutations. Samples are nested, and the whole-population acquisition stream precedes subsampling.
-- Random panels: genome-wide correction separately for each panel, not a maximum over every sampled panel. Shared orderings are Monte Carlo draws, not biological replicates.
+- Random panels: each panel uses the baseline 37 plus ideal 13 acquisition menu and its own genome-wide calibration. Within each population, center and standardize each measurement (SD below 1e-10 gives a zero column). For each distinct subset, retain singular values greater than 1e-8 times its own largest singular value. Reuse that subspace under row permutation. This handles nearly collinear ideal readouts without assuming that truncated subspaces are nested. The 200 shared orderings are Monte Carlo draws. To regenerate the compact reference counts directly from archived observations, run `python scripts/calibrate_ideal_panels.py`. It stores the number of permutation maxima at least as large as each causal-marker score in `evidence/panels/ideal/`; adjusted p = (1 + count) / 1000.
 - Dv: genome × four primary tests in confirmation; genome × four background scales × four tests in the paired intervention. Noise-sensitivity add-ons are excluded from this runner.
 - Coarse-graining: genome × ten outcomes, including the two reaction-activity outcomes required to preserve the historical family. Mapping of omitted terms, grid offsets and spectral spacing are not launched. The coefficient decomposition and phenotype-only parameter predictor are included.
 

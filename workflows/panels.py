@@ -35,6 +35,15 @@ def population(a,rep,cfg,workers):
  Y=panel_observations(P,seed,workers)
  return dict(genotypes=G,parameters=P,latent=latent,measurements=Y,seed=seed)
 
+def map_population(data, architecture, orders, cfg):
+    acquisition = {'ideal': 0, 'limited': 1}[cfg['acquisition']]
+    lod, null, ranks, checks = panel_mapping.mapping(
+        data['genotypes'], data['measurements'][acquisition], orders, cfg['sizes'],
+        cfg['permutations'], cfg['permutation_seed'])
+    causal = lod[architecture['markers']]
+    counts = np.stack([(null >= row).sum(axis=0) for row in causal]).astype(np.uint16)
+    return dict(causal_lod=causal, null_maxima=null, ranks=ranks, exceedances=counts), checks
+
 def run(workers=3,only_population=False):
  cfg=json.loads((ROOT/'configs/panel_recovery.json').read_text());store=Store('panels',cfg,[Path(__file__),Path(panel_mapping.__file__)])
  aa=architecture_draws(cfg);write_json(store.out/'architectures.json',aa)
@@ -51,12 +60,9 @@ def run(workers=3,only_population=False):
    if only_population:continue
    curve=out/'curve.npz'
    if not store.done(name+'_curve'):
-    start=time.perf_counter();lod,null,ranks,diag=panel_mapping.mapping(z['genotypes'],z['measurements'][1],orders,cfg['sizes'],cfg['permutations'],cfg['permutation_seed'],out)
-    save_npz(curve,causal_lod=lod[a['markers']],null_maxima=null,ranks=ranks);write_json(out/'mapping_checks.json',diag);store.record(name+'_curve',[curve,out/'mapping_checks.json'],start)
-   z=np.load(curve);old=np.load(ROOT/f'data/raw/panels/{name}/curve.npz')
-   for key in ['causal_lod','null_maxima','ranks']:check_array(checks,name+'_'+key,z[key],old[key],rtol=1e-7,atol=1e-7)
-   p=(1+(z['null_maxima'][:,None]>=z['causal_lod'][None]).sum(0))/1000
-   op=(1+(old['null_maxima'][:,None]>=old['causal_lod'][None]).sum(0))/1000
-   check_array(checks,name+'_adjusted_p',p,op,rtol=0,atol=0)
+    start=time.perf_counter();scan,diag=map_population(z,a,orders,cfg)
+    save_npz(curve,**scan);write_json(out/'mapping_checks.json',diag);store.record(name+'_curve',[curve,out/'mapping_checks.json'],start)
+   with np.load(curve) as result, np.load(ROOT/f'evidence/panels/ideal/{name}.npz') as ref:
+    for key in ['exceedances','ranks']:check_array(checks,name+'_'+key,result[key],ref[key],rtol=0,atol=0)
    print('VALIDATED panel curve',name,flush=True)
  write_json(store.out/('population_validation.json' if only_population else 'validation.json'),dict(status='passed',checks=checks))
