@@ -2,8 +2,7 @@
 from pathlib import Path
 import csv,hashlib,sys
 R=Path(__file__).resolve().parents[1]
-manifest=R/'provenance/repository_manifest.csv'
-if not manifest.exists():manifest=R/'provenance/collection_manifest.csv'
+manifest=R/'docs/input_checksums.csv'
 with manifest.open() as f:rows=list(csv.DictReader(f))
 errors=[]
 for row in rows:

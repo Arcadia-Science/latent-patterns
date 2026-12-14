@@ -2,10 +2,11 @@
 import os
 for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):os.environ[key]='1'
 from pathlib import Path
-import importlib.util,csv,json
+import csv,json,sys
 import numpy as np
 R=Path(__file__).resolve().parents[1];B=R/'build/parameter_refit';B.mkdir(parents=True,exist_ok=True)
-spec=importlib.util.spec_from_file_location('coarse',R/'analyses/coarse_graining/run.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+sys.path.insert(0,str(R))
+from workflows import parameter_prediction as m
 fields=[];parameters=[];groups=[]
 for pop in range(1,21):
  raw=R/'data/raw/extended-panel-validation/populations'

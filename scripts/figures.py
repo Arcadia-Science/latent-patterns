@@ -101,4 +101,4 @@ a.axhline(0,color='#484B50',lw=.7);a.set(xticks=[0,1],xticklabels=['Du','Dv'],yl
 r=read(B/'parameter_prediction.csv');a=axs[1,1]
 for l in ['b','Du','Dv','k']:a.plot(range(8),[float(next(x for x in r if int(x['width'])==w and x['parameter']==l)['r2']) for w in widths],color=C[l],marker='o')
 a.set(xticks=range(8),xticklabels=widths,xlabel='Block width (native pixels)',ylabel='Held-out parameter prediction R²',ylim=(0,1));letters(axs);save(f,'figure8_coarse')
-(O/'render_info.json').write_text(json.dumps(dict(font=family,approved_artwork='figures/reference',note='Data-figure reconstruction; manual Illustrator layouts and cartoon not regenerated.'),indent=2));print('Rendered seven data figures; Figure2 is supplied conceptual artwork.')
+(O/'render_info.json').write_text(json.dumps(dict(font=family,note='Data-figure reconstruction; manual Illustrator layouts and cartoon not regenerated.'),indent=2));print('Rendered seven data figures; Figure 2 is a conceptual illustration.')

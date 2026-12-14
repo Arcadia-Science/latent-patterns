@@ -3,7 +3,8 @@
 Consumes regenerated developmental endpoints, never archived fields or indices.
 """
 from pathlib import Path
-import importlib.util,json,time
+import json,time
+from . import parameter_prediction
 import numpy as np
 import pandas as pd
 from .common import ROOT,MASK,Store,save_npz,write_json,check_array,marker_basis
@@ -63,7 +64,7 @@ def compare_frame(checks,label,new,old,keys,columns,atol=1e-7):
  check_array(checks,label,a[columns].to_numpy(),b[columns].to_numpy(),rtol=1e-7,atol=atol)
 
 def run(available_only=False):
- cfg=json.loads((ROOT/'configs/coarse.json').read_text());predictor=ROOT/'analyses/coarse_graining/run.py';store=Store('coarse',cfg,[Path(__file__),predictor]);checks={};allrows=[];alldec=[];allcoef=[];allbalance=[];fields=[];parameters=[];groups=[]
+ cfg=json.loads((ROOT/'configs/coarse.json').read_text());store=Store('coarse',cfg,[Path(__file__),Path(parameter_prediction.__file__)]);checks={};allrows=[];alldec=[];allcoef=[];allbalance=[];fields=[];parameters=[];groups=[]
  oldmapping=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/mapping.csv');oldcoef=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/coefficient_decomposition.csv');oldbalance=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/balance.csv')
  reps=[p for p in cfg['populations'] if (ROOT/f'build/from_seed/development_{p:02}/validation.json').exists()] if available_only else cfg['populations']
  for rep in reps:
@@ -86,15 +87,14 @@ def run(available_only=False):
  if available_only:
   write_json(store.out/'partial_validation.json',dict(status='partial',populations=reps,checks=checks));return
  for data,name in [(allrows,'mapping'),(allcoef,'coefficient_decomposition'),(allbalance,'balance'),(alldec,'decomposition')]:pd.concat(data,ignore_index=True).to_csv(store.out/f'{name}.csv',index=False)
- spec=importlib.util.spec_from_file_location('parameter_predictor',predictor);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
  F=np.concatenate(fields);truth=np.log(np.concatenate(parameters));g=np.array(groups);predrows=[];alpharows=[]
  old=pd.read_csv(ROOT/'evidence/coarse-graining/parameter_recovery.csv');old=old[old.model=='phenotype']
  for width in cfg['widths']:
   key=f'prediction_w{width}';path=store.out/f'prediction_w{width}.npz'
   if not store.done(key):
-   start=time.perf_counter();X=m.descriptors(F,MASK,width);pred,chosen=m.outer_predictions(X,truth,g)
+   start=time.perf_counter();X=parameter_prediction.descriptors(F,MASK,width);pred,chosen=parameter_prediction.outer_predictions(X,truth,g)
    save_npz(path,predicted=pred,truth=truth,population=g,chosen=np.array(chosen));store.record(key,[path],start)
-  z=np.load(path);metrics=m.metrics(truth,z['predicted'],g,width,'phenotype');predrows.extend(metrics);alpharows.extend(dict(width=width,population=int(p),alpha=a) for p,a in z['chosen'])
+  z=np.load(path);metrics=parameter_prediction.metrics(truth,z['predicted'],g,width,'phenotype');predrows.extend(metrics);alpharows.extend(dict(width=width,population=int(p),alpha=a) for p,a in z['chosen'])
   compare_frame(checks,key,pd.DataFrame(metrics),old[old.width==width],['width','model','parameter'],['r2'],atol=1e-8);print('VALIDATED parameter refit width',width,flush=True)
  pd.DataFrame(predrows).to_csv(store.out/'parameter_recovery.csv',index=False);pd.DataFrame(alpharows).to_csv(store.out/'selected_alpha.csv',index=False)
  write_json(store.out/'validation.json',dict(status='passed',populations=20,organisms=5000,checks=checks))

@@ -14,7 +14,7 @@ The default configuration is `configs/development_population_01.json`. Outputs g
 
 The run generates 1,000 F2 individuals, all 25 developmental ages, all 50 measurements including pulse branches, and calibrated genome scans at nested sample sizes 100, 250, 500 and 1,000. Each scan uses 999 permutations with one maximum over markers × available, nonconstant measurements × ages. The final stage compares the regenerated values with the archived first population.
 
-Version 1 supports the frozen developmental protocol. Configuration values are documented and checked; this is not yet a general arbitrary-architecture interface. A different population can be configured by changing its population number and the corresponding population/subsampling/permutation seeds consistently. Only population 1 is certified by this initial validation.
+Version 1 supports the frozen developmental protocol. Configuration values are documented and checked; this is not yet a general arbitrary-architecture interface. A different population can be configured by changing its population number and the corresponding population/subsampling/permutation seeds consistently. The full pipeline runs all 20 populations.
 
 ## Stages and restart
 
@@ -53,8 +53,6 @@ Permutation order is seeded independently for each sample size. Full-precision L
 - `summary.csv`, `recovery.png`, `recovery.svg`: population-level results and a diagnostic plot; these are not the 20-population paper figure.
 - `validation.json`: comparisons and explicit numerical tolerances against frozen evidence.
 
-The initial slice does not regenerate the benchmark population, panel-size bank, Dv interventions, or the entire coarse-acquisition cohort. Their collected-data reproduction commands remain available. A full clean-install test and public archival download mechanism are separate release tasks.
-
 ## Checkpoint tests
 
 From the repository root:
@@ -62,5 +60,3 @@ From the repository root:
 ```sh
 .venv/bin/python -m unittest discover -s tests -v
 ```
-
-See [the first-population validation report](from_seed_validation.md) for numerical comparisons and measured runtime.

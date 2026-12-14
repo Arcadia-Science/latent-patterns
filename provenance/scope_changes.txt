@@ -1,1 +1,0 @@
-2026-12-11: At the author’s request, removed the inherited R package from the new paper codebase. The original 2026-patternqtl repository is unchanged. Python is the sole supported implementation. Removed 45 R-package files from the active collection manifest.

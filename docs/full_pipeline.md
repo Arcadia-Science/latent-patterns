@@ -10,7 +10,7 @@ After creating the Python 3.12 environment and installing `requirements.txt`:
 
 This command runs the benchmark, developmental cohort, random-panel experiment, Dv case study, coarse-graining case study, numerical summaries, comparison of all 13 manuscript tables, and scientific plots. No R installation is used. A local C compiler builds the numerical kernels; the orchestration and analysis interface is Python.
 
-Outputs remain under `build/from_seed/`, separate from the archived reference results and approved Illustrator artwork. Repeating the command reuses intact completed stages. When upgrading a December 11 checkout, move the previous `build/from_seed/benchmark` and `build/from_seed/panels` directories aside before regenerating those two studies. Do not run two pipeline processes against the same output directories concurrently.
+Outputs remain under `build/from_seed/`, separate from the archived reference results and approved Illustrator artwork. Repeating the command reuses intact completed stages. If an existing coarse-acquisition checkpoint references `analyses/coarse_graining/run.py`, move `build/from_seed/coarse/` aside before rerunning the coarse stage. Do not run two pipeline processes against the same output directories concurrently.
 
 ## Dependency graph
 
@@ -38,7 +38,7 @@ The original architecture RNG consumes draws for four families. The new adapter 
 
 Dv requires the regenerated panel pilot. Coarse-graining requires all developmental populations. Summaries require all studies; figures require the summaries. Commands fail clearly when a dependency is missing. Stages do not substitute archived arrays for missing regenerated inputs.
 
-For a developmental subset, use `scripts/development_cohort.py --start 2 --end 5 --workers 6`. The detailed within-population stages and checkpoints are described in `from_seed.md`.
+The cohort runner expands the developmental configuration into the 20 population-specific seeds under `build/from_seed/configs/`. For a developmental subset, use `scripts/development_cohort.py --start 2 --end 5 --workers 6`. The detailed within-population stages and checkpoints are described in `from_seed.md`.
 
 ## Calibration and numerical paths
 
@@ -60,12 +60,10 @@ Direct regression checks accompany mapping. Reference comparisons happen after r
 - `build/from_seed/paper/`: manuscript-facing CSV summaries and `paper_numbers.json`.
 - `build/from_seed/paper/figures/`: PNG, SVG and PDF scientific plots. Figure 2 remains author-created conceptual artwork.
 
-The generated scientific figures preserve the analysis but are not promised to reproduce manual Illustrator typography/layout edits exactly. Original artwork stays in `figures/reference/`.
-
-The completed local validation is documented in [full_validation.md](full_validation.md). Use `scripts/validation_status.py --require-complete` to check that every study has a passing validation report.
+Use `python scripts/validation_status.py --require-complete` to check the study reports and `python scripts/compare_reproductions.py` to compare all 13 manuscript tables.
 
 ## Storage and release boundaries
 
 The developmental run retains approximately 7 GB of molecular trajectories across 20 populations. Allow additional space for observations, calibrated scans, figures and temporary arrays; 10 GB free is a practical minimum for these generated outputs, in addition to the frozen archive and software environment. Per-population checkpoints make interrupted runs resumable. This estimate is not an automatic deletion policy: generated fields are retained for reuse.
 
-Source code/configuration hashes and output checksums protect checkpoints from silent reuse after changes. Licensing, citation metadata, public data hosting/downloads, clean-machine installation and cross-platform validation remain release tasks; they are separate from numerical reproduction on the current machine.
+Source code/configuration hashes and output checksums protect checkpoints from silent reuse after changes.

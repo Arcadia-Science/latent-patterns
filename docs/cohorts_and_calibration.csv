@@ -1,7 +1,7 @@
 study,figure,biological_units,acquisition,calibration,replication_notes
-benchmark,"1;3;4;5A","1000 individuals; one population",legacy37 plus ideal13,"1000 markers x 49 nonconstant Table 1 assays; 999 permutations","50 manuscript assays; constant image contrast excluded from LOD summaries"
-development,"5B-C;6","20 populations; n100/250/500/1000; 25 ages",legacy37 plus ideal13,"1000 markers x 50 measurements x 25 ages; 999 permutations","nested n; repeated ages; unavailable measurements masked"
-panels,7A,"3 independent-effect architectures x 2 populations; n250",legacy37 plus ideal13,"per-panel genome-wide; 999 permutations","200 shared orderings are Monte Carlo panels not biological replicates; full50 unique"
+benchmark,"1;3;4;5A","1000 individuals; one population",37 baseline and 13 ideal extension assays,"1000 markers x 49 nonconstant Table 1 assays; 999 permutations","50 manuscript assays; constant image contrast excluded from LOD summaries"
+development,"5B-C;6","20 populations; n100/250/500/1000; 25 ages",37 baseline and 13 ideal extension assays,"1000 markers x 50 measurements x 25 ages; 999 permutations","nested n; repeated ages; unavailable measurements masked"
+panels,7A,"3 independent-effect architectures x 2 populations; n250",37 baseline and 13 ideal extension assays,"per-panel genome-wide; 999 permutations","200 shared orderings are Monte Carlo panels not biological replicates; full50 unique"
 dv_pilot,7B,"independent_1 replicate0; n250",meanU and green,"retrospective geometry; fixed slope fit without genotype","overlaps panel study; genotype not encoded in final scatter"
 dv_confirmation,7C,"10 fresh populations; n250; independent_1",meanU and green,"genome x 4 primary tests; 999 permutations","one architecture; frozen pair and slope"
 dv_background,7D,"20 matched population sets; n250; scales0/0.5/1/2",meanU and green,"genome x 16 scale-by-test combinations; 999 permutations","paired genomes/environment/initial-noise streams across scales; environment retained at scale0"

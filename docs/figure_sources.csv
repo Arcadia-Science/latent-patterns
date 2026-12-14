@@ -1,6 +1,6 @@
 figure,scope,primary_source,runnable_entrypoint,notes
 1,model and tissue diversity,data/raw/benchmark,scripts/figures.py,"data panels reproducible; reaction cartoon supplied as author artwork"
-2,assay classes,definitions;figures/reference/figure_2.png,author artwork,"illustrative measurement technologies; not an instrument simulation"
+2,assay classes,definitions/measurement_definitions.csv,author artwork,"illustrative measurement technologies; not an instrument simulation"
 3,measurement distributions,data/raw/benchmark/extended50_ideal.csv,scripts/figures.py,"50 outputs; row-peak normalization; constant row explicit"
 4,benchmark locus mapping,data/raw/benchmark/mapping.npz,scripts/reproduce.py; scripts/figures.py,"genome x 49 variable assays among the 50 displayed"
 5,LOD and sample-size variability,data/raw/benchmark;data/raw/development,scripts/reproduce.py; scripts/figures.py,"benchmark and replicate correction families differ"
@@ -10,6 +10,6 @@ figure,scope,primary_source,runnable_entrypoint,notes
 7C,fresh Dv confirmation,data/raw/dv-complementarity-mechanism/fresh,scripts/reproduce.py; scripts/figures.py,"10 fresh populations; one architecture"
 7D,Dv background intervention,data/raw/dv-masking-intervention/populations,scripts/reproduce.py; scripts/figures.py,"20 paired sets; genome x16 family"
 8A,coarse image examples,data/raw/benchmark/spatial_fields.npz,scripts/figures.py,"illustrative F2_0346; 8 widths; shared grayscale scale"
-8B,locus recovery,evidence/k-measurement-mechanism/mapping.csv,scripts/reproduce.py; analyses/k_measurement/run.py,"quick summary versus full recalibration are separate"
-8C,coefficient identity,evidence/k-measurement-mechanism/coefficient_decomposition.csv,scripts/reproduce.py,"width5 additive effects; source extend.py includes extra exploratory work"
+8B,locus recovery,evidence/k-measurement-mechanism/mapping.csv,scripts/reproduce.py; scripts/paper_pipeline.py --stage coarse,"quick summary versus full recalibration are separate"
+8C,coefficient identity,evidence/k-measurement-mechanism/coefficient_decomposition.csv,scripts/reproduce.py,"block width 5; additive marker effects"
 8D,parameter prediction,data/raw/extended-panel-validation/populations,scripts/refit_parameters.py,"14 features; phenotype-only; nested population validation; log parameters"
