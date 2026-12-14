@@ -1,0 +1,51 @@
+name,label,family,definition,order,provenance,version,implementation,limitation
+expression_u,U expression,Reference,"Calibrated realized a/0.1, including environmental variation; not a transcript count",1,legacy37,1.0.0,,
+expression_v,V expression,Reference,"Calibrated realized b/0.9, including environmental variation; not a transcript count",2,legacy37,1.0.0,,
+mean_u,Mean U,Bulk chemistry,Whole-organism mean U at t=120,3,legacy37,1.0.0,,
+mean_v,Mean V,Bulk chemistry,Whole-organism mean V at t=120,4,legacy37,1.0.0,,
+u_cv,U contrast,Spatial chemistry,Spatial SD(U)/mean(U) at t=120,5,legacy37,1.0.0,,
+u_moran1,"U spatial correlation, lag 1",Spatial chemistry,Moran I on internal orthogonal pairs one lattice spacing apart,6,legacy37,1.0.0,,
+u_moran4,"U spatial correlation, lag 4",Spatial chemistry,Moran I on internal orthogonal pairs four lattice spacings apart,7,legacy37,1.0.0,,
+linear_u_reflectance,Linear U reflectance,Whole-body optics,"Mean of 0.8-0.1*U, a calibrated affine control with no clipping",8,legacy37,1.0.0,,
+nonlinear_u_reflectance,Nonlinear U reflectance,Whole-body optics,"Mean of exp(-0.8*U), a single-species nonlinear optical control",9,legacy37,1.0.0,,
+mean_blue,Blue reflectance,Whole-body optics,Mean local reflectance in the blue model band,10,legacy37,1.0.0,,
+mean_green,Green reflectance,Whole-body optics,Mean local reflectance in the green model band,11,legacy37,1.0.0,,
+mean_red,Red reflectance,Whole-body optics,Mean local reflectance in the red model band,12,legacy37,1.0.0,,
+brightness,Average brightness,Whole-body optics,"Equal-weight average of whole-body blue, green, red reflectance",13,legacy37,1.0.0,,
+red_blue_index,Red–blue index,Whole-body optics,(mean_red-mean_blue)/(mean_red+mean_blue),14,legacy37,1.0.0,,
+dark_category,Dark / light,Coarse category,"1 if average brightness <0.55, else 0; fixed cutoff",15,legacy37,1.0.0,,
+spotted_category,Patterned / unpatterned (optical threshold; legacy ID),Coarse category,"1 if native blue-reflectance CV >0.15, else 0; fixed cutoff; does not classify spots versus stripes",16,legacy37,1.0.0,,
+optical_cv_40,"Image contrast, 40×40",Spatial optics,Area-weighted blue-reflectance CV after exact block averaging to 40×40,17,legacy37,1.0.0,,
+optical_cv_10,"Image contrast, 10×10",Spatial optics,Area-weighted blue-reflectance CV after exact block averaging to 10×10,18,legacy37,1.0.0,,
+optical_cv_5,"Image contrast, 5×5",Spatial optics,Area-weighted blue-reflectance CV after exact block averaging to 5×5,19,legacy37,1.0.0,,
+optical_cv_1,"Image contrast, 1×1",Spatial optics,Area-weighted blue-reflectance CV after exact block averaging to 1×1,20,legacy37,1.0.0,,
+optical_cv_40_noise05,"40×40 contrast, noise 0.05",Noisy spatial optics,"Blue reflectance at 40×40, Gaussian detector noise SD 0.05, clipped to [0,1], area-weighted CV",21,legacy37,1.0.0,,
+optical_cv_40_noise15,"40×40 contrast, noise 0.15",Noisy spatial optics,"Blue reflectance at 40×40, Gaussian detector noise SD 0.15, clipped to [0,1], area-weighted CV",22,legacy37,1.0.0,,
+optical_cv_10_noise05,"10×10 contrast, noise 0.05",Noisy spatial optics,"Blue reflectance at 10×10, Gaussian detector noise SD 0.05, clipped to [0,1], area-weighted CV",23,legacy37,1.0.0,,
+optical_cv_10_noise15,"10×10 contrast, noise 0.15",Noisy spatial optics,"Blue reflectance at 10×10, Gaussian detector noise SD 0.15, clipped to [0,1], area-weighted CV",24,legacy37,1.0.0,,
+optical_cv_5_noise05,"5×5 contrast, noise 0.05",Noisy spatial optics,"Blue reflectance at 5×5, Gaussian detector noise SD 0.05, clipped to [0,1], area-weighted CV",25,legacy37,1.0.0,,
+optical_cv_5_noise15,"5×5 contrast, noise 0.15",Noisy spatial optics,"Blue reflectance at 5×5, Gaussian detector noise SD 0.15, clipped to [0,1], area-weighted CV",26,legacy37,1.0.0,,
+noisy_blue,Noisy bulk blue,Noisy bulk optics,"Log-normal gain with log SD 0.15, Gaussian noise SD 0.03, clipping to [0,1]",27,legacy37,1.0.0,,
+noisy_brightness,Noisy bulk brightness,Noisy bulk optics,"Average three noisy bulk channels; shared gain, independent channel noise",28,legacy37,1.0.0,,
+single_point_blue,Single-point blue,Local optics,"Blue reflectance at grid coordinate (20,20)",29,legacy37,1.0.0,,
+early_u_cv,U contrast at t=20,Developmental timing,Spatial U CV at the original early snapshot,30,legacy37,1.0.0,,
+late_change_rms,Late field change,Developmental timing,RMS change in both chemicals between t=115 and t=120,31,legacy37,1.0.0,,
+contrast_time_average,Time-averaged U contrast,Developmental timing,"Trapezoid integral of U CV over t=0..120, divided by 120; samples every 5 units",32,legacy37,1.0.0,,
+restricted_onset_delay,Restricted onset delay,Developmental timing,"First sampled U CV >=0.1; assigned 120 if not observed by 120, a restricted/censored score",33,legacy37,1.0.0,,
+pattern_by40,Pattern present by t=40,Developmental timing,"1 if any U CV sample >=0.1 at t<=40, else 0",34,legacy37,1.0.0,,
+shuffled_moran1,Shuffled spatial correlation,Shuffle control,"Moran I after jointly shuffling U,V locations within each organism",35,legacy37,1.0.0,,
+shuffled_optical_cv,Shuffled image contrast,Shuffle control,Native blue-reflectance CV after joint spatial shuffle; histogram invariant,36,legacy37,1.0.0,,
+shuffled_mean_blue,Shuffled bulk blue,Shuffle control,Mean blue reflectance after joint spatial shuffle; histogram invariant,37,legacy37,1.0.0,,
+joint_U2V,joint U2V,Joint chemistry,mean_x(U^2 V),38,extension13,1.0.0,retrospective,"Requires calibrated co-registered U,V; block averaging changes the joint moment"
+joint_covUV,joint covUV,Joint chemistry,mean_x(UV)-mean_x(U)*mean_x(V),39,extension13,1.0.0,retrospective,Not a correlation coefficient; retains amplitude
+joint_covU2V,joint covU2V,Joint chemistry,mean_x(U^2 V)-mean_x(U^2)*mean_x(V),40,extension13,1.0.0,retrospective,Not independent of the other moments
+dynamic_U_slope,dynamic U slope,Dynamics,(mean U at120.05 - mean U at120)/0.05,41,extension13,1.0.0,continuation,Finite difference; detector noise amplified
+dynamic_V_slope,dynamic V slope,Dynamics,(mean V at120.05 - mean V at120)/0.05,42,extension13,1.0.0,continuation,Finite difference; detector noise amplified
+dynamic_field_change1,dynamic field change1,Dynamics,RMS across both species and space of F121-F120,43,extension13,1.0.0,continuation,Includes realization-specific rearrangement
+activity_mean,activity mean,Activity,"mean_x(r), r=k U^2 V; imperfect sensor instead reads r/(1+r)",44,extension13,1.0.0,virtual reporter,At steady state ideal total activity is supply constrained
+activity_cv,activity cv,Activity,SD_x(signal)/mean_x(signal),45,extension13,1.0.0,virtual reporter,Ideal signal r; imperfect signal saturated and noisy
+activity_lag_change1,activity lag change1,Activity,Bulk reporter at121 minus initial reporter; tau=0.5,46,extension13,1.0.0,virtual reporter,"Initialized in equilibrium; interval-integrated approximation, passive/no feedback"
+pulse_V_depletion05,pulse V depletion05,Pulse,[delivered delta V - (mean Vpulse120.05-mean Vcontrol120.05)]/0.05,47,extension13,1.0.0,paired pulse/control,Delivered dose known exactly; measurements can have calibration error
+pulse_U_response1,pulse U response1,Pulse,mean Upulse121 - mean Ucontrol121,48,extension13,1.0.0,paired pulse/control,Raw response; dose scales with initial mean V
+pulse_field_response1,pulse field response1,Pulse,RMS of Fpulse121-Fcontrol121,49,extension13,1.0.0,paired pulse/control,Raw response includes dose and chemical scales
+pulse_field_response5,pulse field response5,Pulse,RMS of Fpulse125-Fcontrol125,50,extension13,1.0.0,paired pulse/control,"Residual response, not a measured recovery time"

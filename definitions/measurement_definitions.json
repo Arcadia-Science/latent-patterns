@@ -1,0 +1,482 @@
+{
+  "version": "1.0.0",
+  "count": 50,
+  "measurements": [
+    {
+      "name": "expression_u",
+      "label": "U expression",
+      "family": "Reference",
+      "definition": "Calibrated realized a/0.1, including environmental variation; not a transcript count",
+      "order": 1,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "expression_v",
+      "label": "V expression",
+      "family": "Reference",
+      "definition": "Calibrated realized b/0.9, including environmental variation; not a transcript count",
+      "order": 2,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mean_u",
+      "label": "Mean U",
+      "family": "Bulk chemistry",
+      "definition": "Whole-organism mean U at t=120",
+      "order": 3,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mean_v",
+      "label": "Mean V",
+      "family": "Bulk chemistry",
+      "definition": "Whole-organism mean V at t=120",
+      "order": 4,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "u_cv",
+      "label": "U contrast",
+      "family": "Spatial chemistry",
+      "definition": "Spatial SD(U)/mean(U) at t=120",
+      "order": 5,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "u_moran1",
+      "label": "U spatial correlation, lag 1",
+      "family": "Spatial chemistry",
+      "definition": "Moran I on internal orthogonal pairs one lattice spacing apart",
+      "order": 6,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "u_moran4",
+      "label": "U spatial correlation, lag 4",
+      "family": "Spatial chemistry",
+      "definition": "Moran I on internal orthogonal pairs four lattice spacings apart",
+      "order": 7,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "linear_u_reflectance",
+      "label": "Linear U reflectance",
+      "family": "Whole-body optics",
+      "definition": "Mean of 0.8-0.1*U, a calibrated affine control with no clipping",
+      "order": 8,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "nonlinear_u_reflectance",
+      "label": "Nonlinear U reflectance",
+      "family": "Whole-body optics",
+      "definition": "Mean of exp(-0.8*U), a single-species nonlinear optical control",
+      "order": 9,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mean_blue",
+      "label": "Blue reflectance",
+      "family": "Whole-body optics",
+      "definition": "Mean local reflectance in the blue model band",
+      "order": 10,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mean_green",
+      "label": "Green reflectance",
+      "family": "Whole-body optics",
+      "definition": "Mean local reflectance in the green model band",
+      "order": 11,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "mean_red",
+      "label": "Red reflectance",
+      "family": "Whole-body optics",
+      "definition": "Mean local reflectance in the red model band",
+      "order": 12,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "brightness",
+      "label": "Average brightness",
+      "family": "Whole-body optics",
+      "definition": "Equal-weight average of whole-body blue, green, red reflectance",
+      "order": 13,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "red_blue_index",
+      "label": "Red\u2013blue index",
+      "family": "Whole-body optics",
+      "definition": "(mean_red-mean_blue)/(mean_red+mean_blue)",
+      "order": 14,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "dark_category",
+      "label": "Dark / light",
+      "family": "Coarse category",
+      "definition": "1 if average brightness <0.55, else 0; fixed cutoff",
+      "order": 15,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "spotted_category",
+      "label": "Patterned / unpatterned (optical threshold; legacy ID)",
+      "family": "Coarse category",
+      "definition": "1 if native blue-reflectance CV >0.15, else 0; fixed cutoff; does not classify spots versus stripes",
+      "order": 16,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_40",
+      "label": "Image contrast, 40\u00d740",
+      "family": "Spatial optics",
+      "definition": "Area-weighted blue-reflectance CV after exact block averaging to 40\u00d740",
+      "order": 17,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_10",
+      "label": "Image contrast, 10\u00d710",
+      "family": "Spatial optics",
+      "definition": "Area-weighted blue-reflectance CV after exact block averaging to 10\u00d710",
+      "order": 18,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_5",
+      "label": "Image contrast, 5\u00d75",
+      "family": "Spatial optics",
+      "definition": "Area-weighted blue-reflectance CV after exact block averaging to 5\u00d75",
+      "order": 19,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_1",
+      "label": "Image contrast, 1\u00d71",
+      "family": "Spatial optics",
+      "definition": "Area-weighted blue-reflectance CV after exact block averaging to 1\u00d71",
+      "order": 20,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_40_noise05",
+      "label": "40\u00d740 contrast, noise 0.05",
+      "family": "Noisy spatial optics",
+      "definition": "Blue reflectance at 40\u00d740, Gaussian detector noise SD 0.05, clipped to [0,1], area-weighted CV",
+      "order": 21,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_40_noise15",
+      "label": "40\u00d740 contrast, noise 0.15",
+      "family": "Noisy spatial optics",
+      "definition": "Blue reflectance at 40\u00d740, Gaussian detector noise SD 0.15, clipped to [0,1], area-weighted CV",
+      "order": 22,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_10_noise05",
+      "label": "10\u00d710 contrast, noise 0.05",
+      "family": "Noisy spatial optics",
+      "definition": "Blue reflectance at 10\u00d710, Gaussian detector noise SD 0.05, clipped to [0,1], area-weighted CV",
+      "order": 23,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_10_noise15",
+      "label": "10\u00d710 contrast, noise 0.15",
+      "family": "Noisy spatial optics",
+      "definition": "Blue reflectance at 10\u00d710, Gaussian detector noise SD 0.15, clipped to [0,1], area-weighted CV",
+      "order": 24,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_5_noise05",
+      "label": "5\u00d75 contrast, noise 0.05",
+      "family": "Noisy spatial optics",
+      "definition": "Blue reflectance at 5\u00d75, Gaussian detector noise SD 0.05, clipped to [0,1], area-weighted CV",
+      "order": 25,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "optical_cv_5_noise15",
+      "label": "5\u00d75 contrast, noise 0.15",
+      "family": "Noisy spatial optics",
+      "definition": "Blue reflectance at 5\u00d75, Gaussian detector noise SD 0.15, clipped to [0,1], area-weighted CV",
+      "order": 26,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "noisy_blue",
+      "label": "Noisy bulk blue",
+      "family": "Noisy bulk optics",
+      "definition": "Log-normal gain with log SD 0.15, Gaussian noise SD 0.03, clipping to [0,1]",
+      "order": 27,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "noisy_brightness",
+      "label": "Noisy bulk brightness",
+      "family": "Noisy bulk optics",
+      "definition": "Average three noisy bulk channels; shared gain, independent channel noise",
+      "order": 28,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "single_point_blue",
+      "label": "Single-point blue",
+      "family": "Local optics",
+      "definition": "Blue reflectance at grid coordinate (20,20)",
+      "order": 29,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "early_u_cv",
+      "label": "U contrast at t=20",
+      "family": "Developmental timing",
+      "definition": "Spatial U CV at the original early snapshot",
+      "order": 30,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "late_change_rms",
+      "label": "Late field change",
+      "family": "Developmental timing",
+      "definition": "RMS change in both chemicals between t=115 and t=120",
+      "order": 31,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "contrast_time_average",
+      "label": "Time-averaged U contrast",
+      "family": "Developmental timing",
+      "definition": "Trapezoid integral of U CV over t=0..120, divided by 120; samples every 5 units",
+      "order": 32,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "restricted_onset_delay",
+      "label": "Restricted onset delay",
+      "family": "Developmental timing",
+      "definition": "First sampled U CV >=0.1; assigned 120 if not observed by 120, a restricted/censored score",
+      "order": 33,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "pattern_by40",
+      "label": "Pattern present by t=40",
+      "family": "Developmental timing",
+      "definition": "1 if any U CV sample >=0.1 at t<=40, else 0",
+      "order": 34,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "shuffled_moran1",
+      "label": "Shuffled spatial correlation",
+      "family": "Shuffle control",
+      "definition": "Moran I after jointly shuffling U,V locations within each organism",
+      "order": 35,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "shuffled_optical_cv",
+      "label": "Shuffled image contrast",
+      "family": "Shuffle control",
+      "definition": "Native blue-reflectance CV after joint spatial shuffle; histogram invariant",
+      "order": 36,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "name": "shuffled_mean_blue",
+      "label": "Shuffled bulk blue",
+      "family": "Shuffle control",
+      "definition": "Mean blue reflectance after joint spatial shuffle; histogram invariant",
+      "order": 37,
+      "provenance": "legacy37",
+      "version": "1.0.0"
+    },
+    {
+      "order": 38,
+      "name": "joint_U2V",
+      "label": "joint U2V",
+      "family": "Joint chemistry",
+      "definition": "mean_x(U^2 V)",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "retrospective",
+      "limitation": "Requires calibrated co-registered U,V; block averaging changes the joint moment"
+    },
+    {
+      "order": 39,
+      "name": "joint_covUV",
+      "label": "joint covUV",
+      "family": "Joint chemistry",
+      "definition": "mean_x(UV)-mean_x(U)*mean_x(V)",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "retrospective",
+      "limitation": "Not a correlation coefficient; retains amplitude"
+    },
+    {
+      "order": 40,
+      "name": "joint_covU2V",
+      "label": "joint covU2V",
+      "family": "Joint chemistry",
+      "definition": "mean_x(U^2 V)-mean_x(U^2)*mean_x(V)",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "retrospective",
+      "limitation": "Not independent of the other moments"
+    },
+    {
+      "order": 41,
+      "name": "dynamic_U_slope",
+      "label": "dynamic U slope",
+      "family": "Dynamics",
+      "definition": "(mean U at120.05 - mean U at120)/0.05",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "continuation",
+      "limitation": "Finite difference; detector noise amplified"
+    },
+    {
+      "order": 42,
+      "name": "dynamic_V_slope",
+      "label": "dynamic V slope",
+      "family": "Dynamics",
+      "definition": "(mean V at120.05 - mean V at120)/0.05",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "continuation",
+      "limitation": "Finite difference; detector noise amplified"
+    },
+    {
+      "order": 43,
+      "name": "dynamic_field_change1",
+      "label": "dynamic field change1",
+      "family": "Dynamics",
+      "definition": "RMS across both species and space of F121-F120",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "continuation",
+      "limitation": "Includes realization-specific rearrangement"
+    },
+    {
+      "order": 44,
+      "name": "activity_mean",
+      "label": "activity mean",
+      "family": "Activity",
+      "definition": "mean_x(r), r=k U^2 V; imperfect sensor instead reads r/(1+r)",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "virtual reporter",
+      "limitation": "At steady state ideal total activity is supply constrained"
+    },
+    {
+      "order": 45,
+      "name": "activity_cv",
+      "label": "activity cv",
+      "family": "Activity",
+      "definition": "SD_x(signal)/mean_x(signal)",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "virtual reporter",
+      "limitation": "Ideal signal r; imperfect signal saturated and noisy"
+    },
+    {
+      "order": 46,
+      "name": "activity_lag_change1",
+      "label": "activity lag change1",
+      "family": "Activity",
+      "definition": "Bulk reporter at121 minus initial reporter; tau=0.5",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "virtual reporter",
+      "limitation": "Initialized in equilibrium; interval-integrated approximation, passive/no feedback"
+    },
+    {
+      "order": 47,
+      "name": "pulse_V_depletion05",
+      "label": "pulse V depletion05",
+      "family": "Pulse",
+      "definition": "[delivered delta V - (mean Vpulse120.05-mean Vcontrol120.05)]/0.05",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "paired pulse/control",
+      "limitation": "Delivered dose known exactly; measurements can have calibration error"
+    },
+    {
+      "order": 48,
+      "name": "pulse_U_response1",
+      "label": "pulse U response1",
+      "family": "Pulse",
+      "definition": "mean Upulse121 - mean Ucontrol121",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "paired pulse/control",
+      "limitation": "Raw response; dose scales with initial mean V"
+    },
+    {
+      "order": 49,
+      "name": "pulse_field_response1",
+      "label": "pulse field response1",
+      "family": "Pulse",
+      "definition": "RMS of Fpulse121-Fcontrol121",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "paired pulse/control",
+      "limitation": "Raw response includes dose and chemical scales"
+    },
+    {
+      "order": 50,
+      "name": "pulse_field_response5",
+      "label": "pulse field response5",
+      "family": "Pulse",
+      "definition": "RMS of Fpulse125-Fcontrol125",
+      "provenance": "extension13",
+      "version": "1.0.0",
+      "implementation": "paired pulse/control",
+      "limitation": "Residual response, not a measured recovery time"
+    }
+  ]
+}

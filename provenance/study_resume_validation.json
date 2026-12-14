@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "studies": [
+    "benchmark",
+    "panels",
+    "dv",
+    "coarse"
+  ],
+  "check": "stage records unchanged after rerunning each completed study"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "n": 100,
+    "menu_measurements": 48,
+    "high_to_low_pairs": 10,
+    "low_to_high_pairs": 17
+  },
+  {
+    "n": 250,
+    "menu_measurements": 48,
+    "high_to_low_pairs": 19,
+    "low_to_high_pairs": 35
+  },
+  {
+    "n": 500,
+    "menu_measurements": 48,
+    "high_to_low_pairs": 20,
+    "low_to_high_pairs": 41
+  },
+  {
+    "n": 1000,
+    "menu_measurements": 48,
+    "high_to_low_pairs": 16,
+    "low_to_high_pairs": 49
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "organisms": 5000,
+  "populations": 20,
+  "widths": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10,
+    20,
+    40
+  ],
+  "native_U2V_max_abs_error": 4.440892098500626e-16,
+  "maximum_weighted_mean_invariance_error": 3.019806626980426e-14,
+  "finite_predictions": true
+}

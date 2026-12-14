@@ -1,0 +1,51 @@
+order,measurement,label,category,color
+1,expression_u,U expression,Bulk biochemical assays,#5088C5
+2,expression_v,V expression,Bulk biochemical assays,#5088C5
+3,mean_u,Mean U,Bulk biochemical assays,#5088C5
+4,mean_v,Mean V,Bulk biochemical assays,#5088C5
+5,u_cv,U contrast,Quantitative fluorescence microscopy,#3B9886
+6,u_moran1,"U spatial correlation, lag 1",Quantitative fluorescence microscopy,#3B9886
+7,u_moran4,"U spatial correlation, lag 4",Quantitative fluorescence microscopy,#3B9886
+8,linear_u_reflectance,Linear U reflectance,Optical imaging & spectroscopy,#F28360
+9,nonlinear_u_reflectance,Nonlinear U reflectance,Optical imaging & spectroscopy,#F28360
+10,mean_blue,Blue reflectance,Optical imaging & spectroscopy,#F28360
+11,mean_green,Green reflectance,Optical imaging & spectroscopy,#F28360
+12,mean_red,Red reflectance,Optical imaging & spectroscopy,#F28360
+13,brightness,Average brightness,Optical imaging & spectroscopy,#F28360
+14,red_blue_index,Red–blue index,Optical imaging & spectroscopy,#F28360
+15,dark_category,Dark / light,Optical imaging & spectroscopy,#F28360
+16,spotted_category,Patterned / unpatterned (optical threshold; legacy ID),Optical imaging & spectroscopy,#F28360
+17,optical_cv_40,"Image contrast, 40×40",Optical imaging & spectroscopy,#F28360
+18,optical_cv_10,"Image contrast, 10×10",Optical imaging & spectroscopy,#F28360
+19,optical_cv_5,"Image contrast, 5×5",Optical imaging & spectroscopy,#F28360
+20,optical_cv_1,"Image contrast, 1×1",Optical imaging & spectroscopy,#F28360
+21,optical_cv_40_noise05,"40×40 contrast, noise 0.05",Optical imaging & spectroscopy,#F28360
+22,optical_cv_40_noise15,"40×40 contrast, noise 0.15",Optical imaging & spectroscopy,#F28360
+23,optical_cv_10_noise05,"10×10 contrast, noise 0.05",Optical imaging & spectroscopy,#F28360
+24,optical_cv_10_noise15,"10×10 contrast, noise 0.15",Optical imaging & spectroscopy,#F28360
+25,optical_cv_5_noise05,"5×5 contrast, noise 0.05",Optical imaging & spectroscopy,#F28360
+26,optical_cv_5_noise15,"5×5 contrast, noise 0.15",Optical imaging & spectroscopy,#F28360
+27,noisy_blue,Noisy bulk blue,Optical imaging & spectroscopy,#F28360
+28,noisy_brightness,Noisy bulk brightness,Optical imaging & spectroscopy,#F28360
+29,single_point_blue,Single-point blue,Optical imaging & spectroscopy,#F28360
+30,early_u_cv,U contrast at t=20,Time-lapse microscopy,#7A77AB
+31,late_change_rms,Late field change,Time-lapse microscopy,#7A77AB
+32,contrast_time_average,Time-averaged U contrast,Time-lapse microscopy,#7A77AB
+33,restricted_onset_delay,Restricted onset delay,Time-lapse microscopy,#7A77AB
+34,pattern_by40,Pattern present by t=40,Time-lapse microscopy,#7A77AB
+35,shuffled_moran1,Shuffled spatial correlation,Quantitative fluorescence microscopy,#3B9886
+36,shuffled_optical_cv,Shuffled image contrast,Optical imaging & spectroscopy,#F28360
+37,shuffled_mean_blue,Shuffled bulk blue,Optical imaging & spectroscopy,#F28360
+38,joint_U2V,joint U2V,Quantitative fluorescence microscopy,#3B9886
+39,joint_covUV,joint covUV,Quantitative fluorescence microscopy,#3B9886
+40,joint_covU2V,joint covU2V,Quantitative fluorescence microscopy,#3B9886
+41,dynamic_U_slope,dynamic U slope,Time-lapse microscopy,#7A77AB
+42,dynamic_V_slope,dynamic V slope,Time-lapse microscopy,#7A77AB
+43,dynamic_field_change1,dynamic field change1,Time-lapse microscopy,#7A77AB
+44,activity_mean,activity mean,Reaction-sensitive biosensors,#F7B846
+45,activity_cv,activity cv,Reaction-sensitive biosensors,#F7B846
+46,activity_lag_change1,activity lag change1,Reaction-sensitive biosensors,#F7B846
+47,pulse_V_depletion05,pulse V depletion05,Perturbation-response assays,#F898AE
+48,pulse_U_response1,pulse U response1,Perturbation-response assays,#F898AE
+49,pulse_field_response1,pulse field response1,Perturbation-response assays,#F898AE
+50,pulse_field_response5,pulse field response5,Perturbation-response assays,#F898AE

@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "cohort": "development",
+  "population": 19,
+  "seed": 2027100719,
+  "individuals": 1000,
+  "sample_sizes": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "ages": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110,
+    115,
+    120
+  ],
+  "genome": {
+    "chromosomes": 10,
+    "markers_per_chromosome": 100,
+    "interval_cM": 1,
+    "segregation": "F2; Haldane crossover model"
+  },
+  "biology": {
+    "parameter_order": [
+      "a",
+      "b",
+      "k",
+      "mu",
+      "Du",
+      "Dv"
+    ],
+    "base_parameters": [
+      0.1,
+      0.9,
+      1.3,
+      1.0,
+      0.5,
+      10.0
+    ],
+    "causal_markers_zero_based": [
+      29,
+      239,
+      449,
+      659,
+      834,
+      964
+    ],
+    "causal_parameter_order": [
+      "a",
+      "b",
+      "Du",
+      "Dv",
+      "k",
+      "mu"
+    ],
+    "additive_log_effects": [
+      0.25,
+      0.08,
+      0.35,
+      0.35,
+      0.04,
+      0.025
+    ],
+    "dominance_log_effects": [
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "environment_log_sd_parameter_order": [
+      0.04,
+      0.015,
+      0.005,
+      0.005,
+      0.005,
+      0.005
+    ],
+    "grid_width": 40,
+    "active_sites": 1020,
+    "boundary": "no flux",
+    "initialization": "individual homogeneous equilibrium with independent uniform relative perturbations",
+    "initial_noise": 0.02,
+    "development_step_scale": 1.0
+  },
+  "assays": {
+    "panel": "v1.0.0",
+    "baseline": 37,
+    "extensions": 13,
+    "extension_acquisition": "ideal",
+    "pulse_relative_V": 0.05,
+    "pulse_times": [
+      0,
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      1,
+      5
+    ],
+    "pulse_step_scale": 0.05,
+    "detector_draws": "same seed across ages, whole population before subsampling",
+    "unavailable": "NaN; excluded from calibration"
+  },
+  "subsampling": {
+    "anchor_size": 250,
+    "anchor_seed": [
+      2027100700,
+      19,
+      81,
+      250
+    ],
+    "remainder_seed": [
+      2027100719,
+      5050
+    ]
+  },
+  "mapping": {
+    "test": "intercept + additive + dominance versus intercept",
+    "permutations": 999,
+    "seed_prefix": [
+      2027100719,
+      50100
+    ],
+    "family": "all markers x all variable measurements x all ages",
+    "alpha": 0.05,
+    "variance_cutoff": 1e-10,
+    "p_value": "(1 + count(null maximum >= observed LOD)) / (B + 1)"
+  },
+  "chunk_size": 20
+}

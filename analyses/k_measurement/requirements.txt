@@ -1,0 +1,2 @@
+# Optional dependency for this workflow, in addition to repository requirements.
+pandas==2.2.3

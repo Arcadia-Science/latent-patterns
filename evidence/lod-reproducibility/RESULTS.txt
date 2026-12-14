@@ -1,0 +1,60 @@
+We next examined whether measurement-dependent association evidence was reproducible across 20 independently simulated populations, using nested samples of 100, 250, 500, and 1,000 individuals. For each of the 294 estimable measurement–locus pairs, we summarized endpoint LOD scores by their median and interquartile range across populations. The median of these pair-specific median LOD scores increased from 0.88 to 1.63, 3.17, and 5.82 with population size. Absolute between-population spread also increased: the median pair-specific interquartile range rose from 0.98 to 2.45 LOD units between n = 100 and n = 1,000. After dividing LOD by population size to account descriptively for the accumulation of evidence, the median interquartile range decreased by 75%, from 0.00983 to 0.00245. Nevertheless, measurement-specific differences persisted. For the locus affecting k, mean U²V yielded median LOD scores of 4.68 (interquartile range 3.66–5.68) at n = 100 and 46.11 (42.62–47.49) at n = 1,000, whereas green reflectance remained weak at both sizes (medians 0.36 and 0.35) and did not detect k in any replicate. Larger populations therefore strengthened evidence for associations accessible to a measurement without eliminating differences among measurements.
+
+Cohort: the 20 reused C2 frozen-panel validation populations, seeds 2027100701–2027100720; not new simulations. Endpoint/assay start t = 120, ideal13 extensions plus unchanged legacy37. All 50 measurements are displayed in the atlas; the constant 1×1 image-contrast measurement has undefined LOD and is excluded from numerical summaries (49 × 6 = 294 pairs). Stored zero placeholders for that control are replaced with missing values. Raw LODs come from additive-plus-dominance marginal marker regression at exact causal markers. Detection uses saved finite adjusted p ≤ 0.05, with 999 shared row permutations over 1,000 markers × 50 measurements × 25 ages. Plot thresholds are the median across population-specific critical values, not a replacement for exact adjusted p. This is different from the earlier endpoint-only correction. Samples are nested; the population is the independent unit. IQRs describe between-population spread, not confidence intervals. LOD/n is a descriptive normalization, not an effect-size estimate, and its spread shrinks for null as well as associated pairs. Pair counts are descriptive and correlated, not independent replication or multiple hypothesis tests. No claim of unchanged ranking or zero underlying effect follows from these summaries.
+
+{
+  "by_size": [
+    {
+      "n": 100,
+      "median_pair_median_lod": 0.8783904016017914,
+      "median_pair_iqr": 0.9829090908169746,
+      "median_pair_normalized_iqr": 0.009829090908169746,
+      "threshold_median": 6.445901880208993,
+      "threshold_range": [
+        6.294467619225793,
+        6.679780377857844
+      ]
+    },
+    {
+      "n": 250,
+      "median_pair_median_lod": 1.6325690746307373,
+      "median_pair_iqr": 1.1307054981589317,
+      "median_pair_normalized_iqr": 0.004522821992635727,
+      "threshold_median": 6.184197345050974,
+      "threshold_range": [
+        6.031218089143077,
+        6.349614850574762
+      ]
+    },
+    {
+      "n": 500,
+      "median_pair_median_lod": 3.1715049743652344,
+      "median_pair_iqr": 1.8570972084999084,
+      "median_pair_normalized_iqr": 0.003714194416999817,
+      "threshold_median": 6.160008164482969,
+      "threshold_range": [
+        5.987880830153175,
+        6.28872279930179
+      ]
+    },
+    {
+      "n": 1000,
+      "median_pair_median_lod": 5.8249194622039795,
+      "median_pair_iqr": 2.4532535672187805,
+      "median_pair_normalized_iqr": 0.0024532535672187805,
+      "threshold_median": 6.087178700531126,
+      "threshold_range": [
+        6.002592765620179,
+        6.260338612254784
+      ]
+    }
+  ],
+  "pairs": 294,
+  "raw_iqr_increased": 278,
+  "normalized_iqr_decreased": 294,
+  "normalized_iqr_median_percent_reduction": 75.04089045325968,
+  "normalized_iqr_difference_bootstrap_ci": [
+    -0.008371077758818863,
+    -0.005566234895167875
+  ]
+}

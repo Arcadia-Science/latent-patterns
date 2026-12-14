@@ -1,0 +1,11 @@
+Measurement complementarity determines panel gains and their limits.
+
+(A) Mean fraction of six causal markers recovered by joint-trait mapping as panel size increases. Panels were sampled from all 50 frozen measurements using 200 shared random orderings; the curve averages two populations within each of three independent-effect architectures (six populations total, n=250). The shaded band spans the three architecture-specific means; it is not a confidence interval. Limited acquisition applies to the 13 extended measurements. Each panel test is genome-permutation calibrated. The curve describes the sampled architectures; orderings are overlapping panels rather than independent biological replicates. At size 50 there is one unique panel per population.
+
+(B) Pilot mean U versus green reflectance before and after the fixed linear adjustment R = green + 0.258706831762 mean U. Orange points represent individuals in the original measurement; a muted orange denotes adjusted reflectance. Color distinguishes the two readouts and does not encode a quantitative scale. The adjustment removes the linear variation shared with mean U; genotype is not encoded in this panel. Vertical scales differ. This retrospective visualization illustrates the measurement relationship; genetic recovery is evaluated separately in C and D.
+
+(C) Dv detection in ten fresh populations under the same architecture, n=250, using a shared genome-by-four-primary-tests permutation correction. The pair and adjustment coefficient were fixed before these populations were simulated. The vertical axis gives counts out of ten populations. Error bars are pointwise 95% Wilson intervals rescaled to counts.
+
+(D) Dv detection in 20 new matched population sets as b/mu genetic-effect magnitudes are scaled, with environmental contributions retained. The vertical axis gives counts out of 20 populations. Genome-by-all16-background-tests correction. The pair and fixed adjustment coincide at scales 0, 0.5, and 1.
+
+Panel C and D use separate populations and permutation correction families. The two vertical scales in B differ. Panel D lines connect tested conditions; joint-pair and fixed-adjustment results overlap at effect multipliers 0, 0.5, and 1. This figure uses the 1000 × 1000 Arcadia artboard; scatter points are rasterized while labels and plot elements remain editable.

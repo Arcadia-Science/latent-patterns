@@ -1,0 +1,549 @@
+{
+  "status": "Retrospective geometry; prospective frozen residual and sensitivity validation before new outcomes",
+  "architectures": [
+    {
+      "name": "independent_1",
+      "family": "independent",
+      "draw": 1,
+      "markers": [
+        272,
+        686,
+        422,
+        764,
+        37,
+        128
+      ],
+      "B": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.07025017880005613
+        ],
+        [
+          -0.07995560373531088,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.15566118350446376,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.16693967704570994,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -0.12240025608334361,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.10416093647102735,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "D": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "C": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "genetic_log_sd": [
+        0.05653714959510278,
+        0.11006907842352988,
+        0.07365290451340462,
+        0.08655005109550223,
+        0.11804417768811373,
+        0.04967437780908713
+      ]
+    },
+    {
+      "name": "independent_2",
+      "family": "independent",
+      "draw": 2,
+      "markers": [
+        69,
+        652,
+        445,
+        933,
+        137,
+        873
+      ],
+      "B": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.16724647501507542
+        ],
+        [
+          0.10111538505421487,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.06864255031374202,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.04109119736202515,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.0378266848296883,
+          0.0
+        ],
+        [
+          0.0,
+          -0.2040875034241963,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "D": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "C": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "genetic_log_sd": [
+        0.07149937445412421,
+        0.14431165762668194,
+        0.04853761280478575,
+        0.029055864301762758,
+        0.0267475053528789,
+        0.11826111661270633
+      ]
+    },
+    {
+      "name": "independent_3",
+      "family": "independent",
+      "draw": 3,
+      "markers": [
+        614,
+        516,
+        345,
+        185,
+        227,
+        785
+      ],
+      "B": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.08100676314117558
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -0.23516713321062457,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.15613992545479935,
+          0.0
+        ],
+        [
+          0.050384934889354485,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.2516436382269307,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.13614709961941177,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "D": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "C": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "genetic_log_sd": [
+        0.03562752912990523,
+        0.17793892303271702,
+        0.0962705373797665,
+        0.1662882746054328,
+        0.11040760010305066,
+        0.05728043153909773
+      ]
+    }
+  ],
+  "pilot": "independent_1_0",
+  "beta": -0.25870683176236514,
+  "reference_mean": [
+    1.0211853012341787,
+    0.5900570062123152
+  ],
+  "reference_sd": [
+    0.1377252400138381,
+    0.036195419090327245
+  ],
+  "formula": "R = mean_green - beta * mean_u; beta fitted only in pilot without genotype labels. Intercept immaterial to mapping.",
+  "fresh_seeds": [
+    2028172001,
+    2028172002,
+    2028172003,
+    2028172004,
+    2028172005,
+    2028172006,
+    2028172007,
+    2028172008,
+    2028172009,
+    2028172010
+  ],
+  "fresh_n": 250,
+  "fresh_architecture": "independent_1",
+  "noise_levels": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    1
+  ],
+  "noise_definition": "Independent additive Gaussian error on mean U; SD = level * pilot SD(mean U). Same standard-normal draw reused across noise levels; green unchanged; no clipping.",
+  "perturbation": {
+    "background_indices": [
+      139,
+      81,
+      239,
+      84,
+      12,
+      189,
+      194,
+      232,
+      150,
+      219,
+      91,
+      190,
+      28,
+      166,
+      128,
+      217,
+      248,
+      24,
+      213,
+      137,
+      72,
+      67,
+      198,
+      29
+    ],
+    "replicates": 3,
+    "seed": 2028173000,
+    "log_step": 0.02,
+    "half_step": 0.01,
+    "half_step_backgrounds": 6,
+    "parameters": [
+      "a",
+      "b",
+      "k",
+      "mu",
+      "Du",
+      "Dv"
+    ],
+    "description": "Paired plus/minus log-parameter interventions at 24 pilot backgrounds, 3 shared initial-noise realizations each; every kinetic change reinitializes its own homogeneous equilibrium with the same relative noise. Endpoint t120; fields rounded to float32 as frozen observations."
+  },
+  "mapping": {
+    "permutations": 999,
+    "seed": 2028174000,
+    "primary": "noise0 four tests: meanU, green, joint pair, frozen residual; shared maximum over genome and these4",
+    "sensitivity": "shared maximum over genome and all noise levels/tests plus independently shuffled-U pair/residual controls",
+    "target": "exact Dv causal marker",
+    "scope": "joint Wilks additive+dominance; no true genetic interaction test. Fresh populations repeat one architecture, not10 new architectures."
+  },
+  "hypotheses": [
+    "Frozen residual and joint pair improve Dv recovery relative to either singleton.",
+    "Dv moves primarily across the shared U\u2013green trend; some kinetic variation moves along it.",
+    "Independent mean-U measurement error or shuffling degrades its usefulness."
+  ],
+  "source_hashes": {
+    "outputs/dv-complementarity-mechanism/code/study.py": "9370d694b09cf8b2bcbd4ee7f6c6074db00b3d158b4753a73855160609aea500",
+    "outputs/architecture-blind-selection/code/study.py": "9cfbe58c4ae8334a002e70a1ea9c00b73416715872619332eb6503f70b21c87a",
+    "outputs/imperfect-knowledge/code/experiment.py": "b51c614ac0610c2aa862ff3398fc38b316bd5b2ebb8db3e3f89bb17d926c42e2",
+    "outputs/assay-complementarity-pilot/code/run.py": "0188cad4decd753098f34040d9f58fad2d1953e9f9bd9b55936a73a4973d9a8f",
+    "outputs/imperfect-knowledge/code/assumed_solver.c": "975abbca3aa76c7f461f55322b8f9ac5e49c5cae3cbaf8deb02a9bbb542a9ddb"
+  },
+  "saved_population_hashes": {
+    "independent_1_0": "62f5857f9437cbf5ae4681ed4c2fa85df0090327c39f608ce2f109afdf2e29f1",
+    "independent_1_1": "00f8725516df288d4335d5526e0738dc099046d655a8f6c78c17bb40df1f4a4d",
+    "independent_2_0": "3d99c1f3a4c153bfeabf55e8d49e601a1d16d6f41bf8b129b299f5f7bf596cd4",
+    "independent_2_1": "415c394a454f2090dc0f2a67e36886bb1c2d2d419195b2541253cb0f61352cbc",
+    "independent_3_0": "640e31a189d12ead5d556d955a2e107187d3ea7e656ab1fbd814137cbd0f1dd5",
+    "independent_3_1": "a9b8ec7497feb009126a6978d9ff7a4a2397be7a8ab8e08fea8ab89ffc2bd488"
+  }
+}

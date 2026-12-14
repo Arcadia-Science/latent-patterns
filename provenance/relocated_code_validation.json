@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "working_directory": "/tmp",
+  "code_copy": "/tmp/patternqtl-portability-enbazz0l",
+  "data": "symlinks to new repository raw data and evidence; no historical code imports",
+  "checks": [
+    {
+      "script": "reproduce.py",
+      "exit_code": 0,
+      "output_tail": " \"9\": 0.7622222222222224,\n    \"10\": 0.7738888888888887,\n    \"15\": 0.8209722222222222,\n    \"20\": 0.8405555555555555,\n    \"25\": 0.8606944444444444,\n    \"30\": 0.8855555555555555,\n    \"35\": 0.9058333333333334,\n    \"40\": 0.9266666666666666,\n    \"45\": 0.9430555555555555,\n    \"50\": 0.9722222222222223\n  },\n  \"dv_fresh\": {\n    \"U\": 0,\n    \"green\": 0,\n    \"joint\": 7,\n    \"residual\": 6\n  },\n  \"parameter_prediction_source\": \"Frozen nested leave-population-out predictions. This quick command does not refit ridge models; scripts/refit_parameters.py does.\",\n  \"checks\": \"Benchmark counts, nested samples, endpoint p-values, replicate summaries, panel curves, Dv counts, and coefficient identities checked.\"\n}\n",
+      "error_tail": ""
+    },
+    {
+      "script": "smoke_simulator.py",
+      "exit_code": 0,
+      "output_tail": "Fresh compiled simulation and full 50-measurement smoke check passed.\n",
+      "error_tail": ""
+    }
+  ]
+}

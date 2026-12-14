@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "frozen_utc": "2026-10-07T21:15:37.760145+00:00",
+  "sha256": {
+    "ASSAY_SPECIFICATION.txt": "594814d3a83863ff6e6af1555863381d71c4aed76bdb961280ce2af63d44d8cc",
+    "measurement_definitions.csv": "d902bca89e4fe69b577b8bf87f0bc2bd307c1dbd4dc86cc1d8178767e15bab77",
+    "measurement_definitions.json": "a2f21a0f53295f8e19fe8d49b11da5b2c7dfd485cde025b0734c9e7f64311d7b",
+    "code/simulate_population.py": "74c80784820016944362064d88870aec699333c378df2814a68609d70d2d5d00",
+    "code/measurement_benchmark.py": "f086461397853615087caef67f8b476b5d882439bbeddc554cc1638a22e10c2f",
+    "code/panel.py": "2529ccda82ce347145843cc2be5c3cdd78b177cbf2e01f7f9606494e01e6c563",
+    "code/rd_solver.c": "b1400ccfda31671bb43ed17fe79bad95a864957a3ecb25e3a75a84cf516c3468",
+    "README.txt": "e327959113a6d21fab6f9f968c16fc6a2fb8daf66dd6695b9bc0577ce815d625"
+  }
+}

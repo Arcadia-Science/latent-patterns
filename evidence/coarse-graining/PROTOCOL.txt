@@ -1,0 +1,41 @@
+COARSE-GRAINING ANALYSIS PROTOCOL
+
+Question
+Quantify how spatial block averaging changes causal-locus discovery and recovery
+of the six true organism-level developmental parameters.
+
+Data and replication
+Use the same 20 E1 populations and original n=250 subsets as the completed
+k-measurement resolution sweep. Populations are the replication and held-out
+units. Do not rerun development or select organisms based on pattern strength.
+
+Spatial acquisition
+Area-weighted block means at widths 1,2,4,5,8,10,20,40 native pixels. Grid origin
+is fixed to match the existing resolution sweep. Compute the same prespecified
+14 endpoint descriptors at every width.
+
+Genetic discovery estimand
+Reuse the already calibrated genome x10 QTL decisions for coarse mean(U^2 V).
+Report recovery counts and mean LOD at all six causal markers. These are
+associations with the altered phenotype, not false-positive labels.
+
+Parameter recovery estimand
+Predict log(a,b,k,mu,Du,Dv) for organisms in a held-out population. Fit nested
+population-grouped ridge models on the other populations. Report held-out R2,
+RMSE and bias for phenotype-only, genotype-only and combined models. Report the
+genotype-to-predicted-parameter additive-effect matrix to expose off-diagonal
+parameter attribution.
+
+Diagnostics
+Report the singular values of the standardized empirical linear parameter-to-
+measurement map. Treat this as a sensitivity diagnostic only. Verify block-width
+1 mean(U^2 V) against the existing native assay and verify invariance of weighted
+U/V means over resolution.
+
+Interpretive boundaries
+One architecture; endpoint fields only; no new independent confirmation.
+Parameter prediction is not equation discovery or structural identification.
+Known causal genotypes are excluded from the primary phenotype-only curve.
+Calibration remains the existing genome x10 family and must not be compared as
+if it were the historical genome x63 family.
+

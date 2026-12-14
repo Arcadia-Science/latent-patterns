@@ -1,0 +1,16 @@
+EXTENDED MEASUREMENT PILOT — predefined before running analysis
+
+Population: original 1,000 F2 organisms at t=120; original 37 measurements frozen. All six causal loci evaluated. A single-population pilot, not a recovery-rate estimate or independent confirmation.
+
+13 raw additions: three joint chemistry summaries (mean U^2 V, covariance U,V, covariance U^2,V); three short-term dynamics (mean U slope over 0.05, mean V slope over 0.05, field RMS change over 1); three passive activity readouts (mean local reaction flux, spatial flux CV, lagged reporter mean change over 1); four pulse readouts (incremental mean V depletion rate over 0.05, incremental mean U at 1, pulse-control field RMS at 1 and 5). Original 37 plus these gives 50 raw measurements.
+
+Uniform V pulse: +5% of each organism's pre-pulse mean V. Pulse/control share the exact initial field and parameters. Readouts at offsets 0,.01,.05,.1,.5,1,5. C solver, step_scale=.05; half-step check on 40 predefined evenly spaced organisms. Four matched unperturbed controls use the same timepoints and corresponding temporal change summaries. Pulse contrasts already use control measurements; comparisons explicitly include control-only additions.
+
+Reporter: a passive sensor of reaction rate r=k U^2 V, not of k itself. Ideal signal linear in r; imperfect signal r/(1+r). Initialization at t=120 is local reporter equilibrium with the initial activity, a simplifying assumption. A lagged bulk reporter with tau=.5 follows these signals; sampled interval updates use an exponential relaxation toward the mean of endpoint signals. No feedback on development. These are synthetic modalities, not specified biochemical probes.
+
+Imperfect assay scenario: chemical images reduced to a 10x10 grid by area-weighted block means, with organism/channel lognormal calibration SD .01 shared across time and branches, plus independent per-cell per-reading Gaussian noise SD .01 of baseline species mean, clipped to nonnegative concentrations. Reaction reporter: saturation above, organism gain SD .01, independent local detector noise SD .02, clipped to [0,1]. The imperfect scenario combines limitations and does not identify each limitation's separate effect. Original 37 unchanged in both comparisons.
+
+Mechanistic benchmarks, separate from raw additions: k_eq=b/mean(U^2 V); k_dynamic=(b-measured mean V slope)/mean(U^2 V); k_pulse=(incremental V depletion rate)/(delivered V increment * initial mean U^2). b is the existing calibrated production measurement. A standardized assay clamps U=V=1, giving reaction rate k; ideal and 5% lognormal assay noise versions are positive controls. This artificial assay assumes effective tissue k survives extraction.
+
+
+The 50 are 37 reference traits + 13 raw additions; controls and parameter estimates excluded. Legacy trait definitions are in measurement_definitions.csv.

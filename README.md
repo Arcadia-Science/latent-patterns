@@ -1,87 +1,66 @@
-# TODO: Replace with the name of the repo
+# Pattern QTL: paper reproducibility package
 
-[![run with conda](https://img.shields.io/badge/run%20with-conda-3EB049?labelColor=000000&logo=anaconda)](https://docs.conda.io/projects/miniconda/en/latest/)
+A focused working codebase for the results draft supplied on 11 December 2026. The codebase preserves the observations and original calibration families underlying Figures 1–8, and adds portable commands that recompute the principal numerical results. It does not silently replace historical analyses with newly calibrated ones.
 
-Note: Analysis repo names should be prefixed with the year (ie `2024-noveltree-analysis`)
+## Quick start
 
-## Purpose
+Use Python 3.12 and a C compiler (`cc`) for the simulator check. From this directory:
 
-TODO: Briefly describe the core analyses performed in the repository and the motivation behind them.
-
-## Installation and Setup
-
-This repository uses conda to manage software environments and installations. You can find operating system-specific instructions for installing miniconda [here](https://docs.conda.io/projects/miniconda/en/latest/). After installing conda and [mamba](https://mamba.readthedocs.io/en/latest/), run the following command to create the pipeline run environment.
-
-```{bash}
-TODO: Replace <NAME> with the name of your environment
-mamba env create -n <NAME> --file envs/dev.yml
-conda activate <NAME>
+```sh
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/verify.py
+.venv/bin/python scripts/reproduce.py
+.venv/bin/python scripts/figures.py
 ```
 
-<details><summary>Developer Notes (click to expand/collapse)</summary>
+`reproduce.py` reads local frozen observations/scans, checks calibration decisions and cohort nesting, and writes paper-facing CSVs and `build/paper_numbers.json`. It does not rerun populations or permutations. `figures.py` rebuilds scientific plots from those tables, with configurable fonts; these are reproducible data figures, not copies of manually edited Illustrator artwork.
 
-1. Install your pre-commit hooks:
+Two deeper checks are separate:
 
-    ```{bash}
-    pre-commit install
-    ```
+```sh
+.venv/bin/python scripts/smoke_simulator.py
+.venv/bin/python scripts/refit_parameters.py
+```
 
-    This installs the pre-commit hooks defined in your config (`./.pre-commit-config.yaml`).
+The first compiles the frozen C solver, reproduces a saved organism, and exercises all 50 measurement outputs. The second recalculates the 14 features and refits the phenotype-only nested ridge analysis for all eight resolutions, holding out each population in turn. Both write only under `build/`.
 
-2. Export your conda environment before sharing:
+## Full from-seed reproduction
 
-    As your project develops, the number of dependencies in your environment may increase. Whenever you install new dependencies (using either `pip install` or `mamba install`), you should update the environment file using the following command.
+```sh
+.venv/bin/python scripts/paper_pipeline.py --workers 6
+```
 
-    ```{bash}
-    conda env export --no-builds > envs/dev.yml
-    ```
+This regenerates the original benchmark, all 20 developmental populations, the six random-panel populations, the Dv pilot/confirmation/background experiments, and the coarse-graining and parameter-prediction results. It then rebuilds the paper summaries and scientific plots. All 50 measurements are included. The interface is Python; a local C compiler builds the numerical kernels. No R installation or historical repository is required at runtime.
 
-    `--no-builds` removes build specification from the exported packages to increase portability between different platforms.
-</details>
+Runs checkpoint under `build/from_seed/` and resume by repeating the command. See [the full pipeline guide](docs/full_pipeline.md) for dependencies, calibration families, numerical precision, storage and individual-stage commands. Use `python scripts/validation_status.py` for the current validation status; it explicitly distinguishes completed studies from pending ones. The complete run has passed: all 20 developmental populations, the benchmark, random panels, Dv studies, coarse-graining, eight parameter refits, and all 13 manuscript tables. See [the full validation report](docs/full_validation.md).
 
-## Data
+The quick commands above remain useful when you only want to regenerate summaries and plots from the collected observations. They do not launch expensive simulations.
 
-TODO: Add details about the description of input / output data and links to Zenodo depositions, if applicable.
+## What is included
 
-## Overview
+- `definitions/`: frozen 50-measurement definitions, original specification, ordered category IDs and display labels.
+- `simulator/`: frozen Python/C genotype, reaction–diffusion and measurement implementations. No compiled binaries are distributed.
+- `data/raw/`: benchmark observations; 20 developmental populations and their four nested sample sizes; six independent-effect panel populations; Dv confirmation and intervention observations; the endpoint cohort used for coarse acquisition.
+- `evidence/`: original numerical outputs and protocols, kept separate from newly generated results.
+- `scripts/`: portable paper-summary, figure and validation entry points.
+- `analyses/`: existing coarse-acquisition and parameter-recovery workflows, retained with their original READMEs. Use the new wrappers for a paper-only run; some historical entry points also produce exploratory outputs or write into `evidence/`.
+- `provenance/`: SHA-256 collection manifest and original source snapshots. Historical sources are NOT the supported command interface: some retain external paths and dependencies.
+- `figures/reference/`: supplied Figures 1–6 and the latest approved Figures 7–8, including editable vector files where available. Fonts are not redistributed.
+- `configs/`, `pipeline/` and `workflows/`: frozen configurations and checkpointed from-seed study workflows.
 
-### Description of the folder structure
+## Important boundaries
 
-### Methods
+The benchmark mapping threshold (5.340611710844237) was calibrated over **78 nonconstant columns out of 79**, from which the paper displays 50. Retaining the extra columns is necessary to reproduce this calibration, not an expansion of manuscript scope. Development uses a different family: genome × 50 measurements × 25 ages. Panel-size curves use panel-specific genome-wide calibration. Dv confirmation, Dv background intervention and coarse acquisition each use their own correction family. See `docs/cohorts_and_calibration.csv`.
 
-TODO: Include a brief, step-wise overview of analyses performed.
+The 20 developmental populations and the coarse-acquisition cohort share underlying organisms; the latter uses n=250 subsets. Population sizes are nested, ages repeated, and acquisition conditions paired. These are not independent cohorts or replicates. Architecture-level panel summaries have three architecture draws, with two populations each.
 
-> Example:
->
-> 1.  Download scripts using `download.ipynb`.
-> 2.  Preprocess using `./preprocessing.sh -a data/`
-> 3.  Run Snakemake pipeline `snakemake --snakefile Snakefile`
-> 4.  Generate figures using `pub/make_figures.ipynb`.
+This is a **working reproducibility package**. The paper-scoped from-seed run and numerical comparisons are complete on the current machine. Scientific plot regeneration is separate from the manual Illustrator layouts. See `docs/status.md` and `docs/manuscript_audit.md` for remaining release tasks.
 
-### Compute Specifications
+For exploratory work, see [data access examples](docs/data_access.md). `requirements.lock.txt` records the installed dependency closure used for validation.
 
-TODO: Describe what compute resources were used to run the analysis. For example, you could list the operating system, number of cores, RAM, and storage space.
+## Data and release
 
-## Contributing
+Raw arrays are present locally and intentionally ignored by Git. Do not accidentally commit the ~0.9 GB data collection. Checksums and source locations are in `provenance/collection_manifest.csv`. Before public release, provide a data archive/DOI and a portable fetch command; no remote archive has been created. Original absolute paths in the provenance ledger are audit records, not runtime dependencies of the new scripts.
 
-See how we recognize [feedback and contributions to our code](https://github.com/Arcadia-Science/arcadia-software-handbook/blob/main/guides-and-standards/guide--credit-for-contributions.md).
-
----
-## For Developers
-
-This section contains information for developers who are working off of this template. Please adjust or edit this section as appropriate when you're ready to share your repo.
-
-### GitHub templates
-This template uses GitHub templates to provide checklists when making new pull requests. These templates are stored in the [.github/](./.github/) directory.
-
-### VSCode
-This template includes recommendations to VSCode users for extensions, particularly the `ruff` linter. These recommendations are stored in `.vscode/extensions.json`. When you open the repository in VSCode, you should see a prompt to install the recommended extensions.
-
-### `.gitignore`
-This template uses a `.gitignore` file to prevent certain files from being committed to the repository.
-
-### `pyproject.toml`
-`pyproject.toml` is a configuration file to specify your project's metadata and to set the behavior of other tools such as linters, type checkers etc. You can learn more [here](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/)
-
-### Linting
-This template automates linting and formatting using GitHub Actions and the `ruff` linter. When you push changes to your repository, GitHub will automatically run the linter and report any errors, blocking merges until they are resolved.
+The manuscript draft is copied verbatim. No scientific conclusions or supplied artwork were overwritten. Repository-wide license, author list, citation metadata and public archival destination require author decisions.

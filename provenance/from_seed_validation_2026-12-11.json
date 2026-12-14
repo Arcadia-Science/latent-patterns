@@ -1,0 +1,562 @@
+{
+  "status": "passed",
+  "configuration": {
+    "schema_version": 1,
+    "cohort": "development",
+    "population": 1,
+    "seed": 2027100701,
+    "individuals": 1000,
+    "sample_sizes": [
+      100,
+      250,
+      500,
+      1000
+    ],
+    "ages": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120
+    ],
+    "genome": {
+      "chromosomes": 10,
+      "markers_per_chromosome": 100,
+      "interval_cM": 1,
+      "segregation": "F2; Haldane crossover model"
+    },
+    "biology": {
+      "parameter_order": [
+        "a",
+        "b",
+        "k",
+        "mu",
+        "Du",
+        "Dv"
+      ],
+      "base_parameters": [
+        0.1,
+        0.9,
+        1.3,
+        1.0,
+        0.5,
+        10.0
+      ],
+      "causal_markers_zero_based": [
+        29,
+        239,
+        449,
+        659,
+        834,
+        964
+      ],
+      "causal_parameter_order": [
+        "a",
+        "b",
+        "Du",
+        "Dv",
+        "k",
+        "mu"
+      ],
+      "additive_log_effects": [
+        0.25,
+        0.08,
+        0.35,
+        0.35,
+        0.04,
+        0.025
+      ],
+      "dominance_log_effects": [
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "environment_log_sd_parameter_order": [
+        0.04,
+        0.015,
+        0.005,
+        0.005,
+        0.005,
+        0.005
+      ],
+      "grid_width": 40,
+      "active_sites": 1020,
+      "boundary": "no flux",
+      "initialization": "individual homogeneous equilibrium with independent uniform relative perturbations",
+      "initial_noise": 0.02,
+      "development_step_scale": 1.0
+    },
+    "assays": {
+      "panel": "v1.0.0",
+      "baseline": 37,
+      "extensions": 13,
+      "extension_acquisition": "ideal",
+      "pulse_relative_V": 0.05,
+      "pulse_times": [
+        0,
+        0.01,
+        0.05,
+        0.1,
+        0.5,
+        1,
+        5
+      ],
+      "pulse_step_scale": 0.05,
+      "detector_draws": "same seed across ages, whole population before subsampling",
+      "unavailable": "NaN; excluded from calibration"
+    },
+    "subsampling": {
+      "anchor_size": 250,
+      "anchor_seed": [
+        2027100700,
+        1,
+        81,
+        250
+      ],
+      "remainder_seed": [
+        2027100701,
+        5050
+      ]
+    },
+    "mapping": {
+      "test": "intercept + additive + dominance versus intercept",
+      "permutations": 999,
+      "seed_prefix": [
+        2027100701,
+        50100
+      ],
+      "family": "all markers x all variable measurements x all ages",
+      "alpha": 0.05,
+      "variance_cutoff": 1e-10,
+      "p_value": "(1 + count(null maximum >= observed LOD)) / (B + 1)"
+    },
+    "chunk_size": 20
+  },
+  "checks": {
+    "genotypes": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "parameters": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "subsample_order": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "times": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "all_50_measurements_all_25_ages": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-07,
+      "atol": 1e-07
+    },
+    "endpoint_fields": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-07,
+      "atol": 1e-07
+    },
+    "extension_port_vs_frozen_observer": {
+      "passed": true,
+      "max_absolute_difference": 4.440892098500626e-15,
+      "rtol": 1e-07,
+      "atol": 1e-07
+    },
+    "n100_selected_indices": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n100_available": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n100_genome_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n100_causal_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n100_permutation_maxima": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n100_adjusted_p": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n100_detection_decisions": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n250_selected_indices": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n250_available": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n250_genome_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n250_causal_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n250_permutation_maxima": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n250_adjusted_p": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n250_detection_decisions": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n500_selected_indices": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n500_available": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n500_genome_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n500_causal_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n500_permutation_maxima": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n500_adjusted_p": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n500_detection_decisions": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n1000_selected_indices": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n1000_available": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n1000_genome_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n1000_causal_lod": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n1000_permutation_maxima": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 1e-06,
+      "atol": 2e-05
+    },
+    "n1000_adjusted_p": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    },
+    "n1000_detection_decisions": {
+      "passed": true,
+      "max_absolute_difference": 0.0,
+      "rtol": 0,
+      "atol": 0
+    }
+  },
+  "environment": {
+    "python": "3.12.4 | packaged by conda-forge | (main, Jun 17 2024, 10:13:44) [Clang 16.0.6 ]",
+    "numpy": "2.5.3",
+    "platform": "macOS-15.7.4-arm64-arm-64bit",
+    "workers": 6,
+    "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.3)"
+  },
+  "run_identity": {
+    "configuration": {
+      "schema_version": 1,
+      "cohort": "development",
+      "population": 1,
+      "seed": 2027100701,
+      "individuals": 1000,
+      "sample_sizes": [
+        100,
+        250,
+        500,
+        1000
+      ],
+      "ages": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120
+      ],
+      "genome": {
+        "chromosomes": 10,
+        "markers_per_chromosome": 100,
+        "interval_cM": 1,
+        "segregation": "F2; Haldane crossover model"
+      },
+      "biology": {
+        "parameter_order": [
+          "a",
+          "b",
+          "k",
+          "mu",
+          "Du",
+          "Dv"
+        ],
+        "base_parameters": [
+          0.1,
+          0.9,
+          1.3,
+          1.0,
+          0.5,
+          10.0
+        ],
+        "causal_markers_zero_based": [
+          29,
+          239,
+          449,
+          659,
+          834,
+          964
+        ],
+        "causal_parameter_order": [
+          "a",
+          "b",
+          "Du",
+          "Dv",
+          "k",
+          "mu"
+        ],
+        "additive_log_effects": [
+          0.25,
+          0.08,
+          0.35,
+          0.35,
+          0.04,
+          0.025
+        ],
+        "dominance_log_effects": [
+          0.1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "environment_log_sd_parameter_order": [
+          0.04,
+          0.015,
+          0.005,
+          0.005,
+          0.005,
+          0.005
+        ],
+        "grid_width": 40,
+        "active_sites": 1020,
+        "boundary": "no flux",
+        "initialization": "individual homogeneous equilibrium with independent uniform relative perturbations",
+        "initial_noise": 0.02,
+        "development_step_scale": 1.0
+      },
+      "assays": {
+        "panel": "v1.0.0",
+        "baseline": 37,
+        "extensions": 13,
+        "extension_acquisition": "ideal",
+        "pulse_relative_V": 0.05,
+        "pulse_times": [
+          0,
+          0.01,
+          0.05,
+          0.1,
+          0.5,
+          1,
+          5
+        ],
+        "pulse_step_scale": 0.05,
+        "detector_draws": "same seed across ages, whole population before subsampling",
+        "unavailable": "NaN; excluded from calibration"
+      },
+      "subsampling": {
+        "anchor_size": 250,
+        "anchor_seed": [
+          2027100700,
+          1,
+          81,
+          250
+        ],
+        "remainder_seed": [
+          2027100701,
+          5050
+        ]
+      },
+      "mapping": {
+        "test": "intercept + additive + dominance versus intercept",
+        "permutations": 999,
+        "seed_prefix": [
+          2027100701,
+          50100
+        ],
+        "family": "all markers x all variable measurements x all ages",
+        "alpha": 0.05,
+        "variance_cutoff": 1e-10,
+        "p_value": "(1 + count(null maximum >= observed LOD)) / (B + 1)"
+      },
+      "chunk_size": 20
+    },
+    "sources": {
+      "simulator/measurement_benchmark.py": "f086461397853615087caef67f8b476b5d882439bbeddc554cc1638a22e10c2f",
+      "simulator/panel.py": "2529ccda82ce347145843cc2be5c3cdd78b177cbf2e01f7f9606494e01e6c563",
+      "simulator/simulate_population.py": "74c80784820016944362064d88870aec699333c378df2814a68609d70d2d5d00",
+      "simulator/rd_solver.c": "b1400ccfda31671bb43ed17fe79bad95a864957a3ecb25e3a75a84cf516c3468",
+      "pipeline/__init__.py": "c05f2d716582850482d1d0f3c83498bba05a40d7602854f74be9e099076e5abe",
+      "pipeline/observations.py": "ee421ccd4e952f35e80109f2cd7d2ef76da2f029573da850fa2fa59a0460e64e",
+      "pipeline/run.py": "71a887524de6d7fccc0b9b14178953716a0f75a8a51ccfe72a1c3a687168eec4",
+      "scripts/from_seed.py": "db4de879843061d73a5aa91f78f3b32dae3b1a89a6d3880c5f0f166994046071"
+    },
+    "numpy": "2.5.3"
+  },
+  "validation_harness_correction": {
+    "reason": "Correct endpoint-array indexing in validator and use writable plotting cache. Simulation, observation, sample selection and mapping AST unchanged; existing computed checkpoints preserved.",
+    "old_runner_sha256": "944d4fa8c2e726b71d55c3d2302adf14d53bf428366d39f84524f0a6b1fb2137",
+    "new_runner_sha256": "71a887524de6d7fccc0b9b14178953716a0f75a8a51ccfe72a1c3a687168eec4",
+    "scientific_computation_AST_unchanged": true
+  },
+  "checkpoint_unit_tests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "scientific_stage_seconds": 233.85099999999997,
+  "resume_check": {
+    "passed": true,
+    "stages_unchanged": true,
+    "invoked_from": "outside repository",
+    "stages_sha256": "d0d121ba7626f6a735adbb58857e775f9d8ae1419d138674550847c67e8dbc13"
+  }
+}

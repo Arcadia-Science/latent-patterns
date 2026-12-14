@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "python": "3.12.4",
+  "summary_reproduction": "passed",
+  "figure_rendering": "passed",
+  "simulator_smoke": {
+    "sites": 1020,
+    "measurements": 50,
+    "seed": 2027100701,
+    "genome_and_parameters_match": true,
+    "deterministic_baseline_match": true,
+    "ideal_extensions_match": true
+  },
+  "parameter_refit": {
+    "max_r2_difference": 0.0,
+    "populations": 20,
+    "organisms": 5000
+  },
+  "limitations": [
+    "Full cohort and permutation regeneration not rerun",
+    "R package snapshot not newly validated",
+    "Rebuilt data plots are separate from final Illustrator artwork"
+  ]
+}

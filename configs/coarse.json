@@ -1,0 +1,46 @@
+{
+  "populations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "n": 250,
+  "widths": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    10,
+    20,
+    40
+  ],
+  "permutations": 999,
+  "permutation_seed_base": 2026101400,
+  "alpha": 0.05,
+  "family": "genome x eight U2V block widths plus native and saturated reaction activity",
+  "coefficient_loci": [
+    "Du",
+    "Dv",
+    "k",
+    "b"
+  ],
+  "parameter_prediction": "phenotype-only 14 features; nested leave-population-out ridge"
+}

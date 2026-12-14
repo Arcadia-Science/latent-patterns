@@ -1,0 +1,15 @@
+{
+  "seed": 20260929,
+  "n": 1000,
+  "original_solver_stops": [0, 20, 115, 120],
+  "history_ages": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120],
+  "extension_initial_precision": "float64; original four-stop numerical path",
+  "baseline_field_precision": "float32; original four-stop numerical path",
+  "extension_noise_seed": 492107,
+  "permutation_seed": 773819,
+  "permutations": 999,
+  "calibration_columns": 79,
+  "nonconstant_columns": 78,
+  "alpha": 0.05,
+  "example_indices": [354, 284, 892, 345, 471, 181]
+}

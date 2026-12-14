@@ -1,0 +1,7 @@
+{
+  "finite": true,
+  "original_panel_unchanged": true,
+  "n_new_raw": 13,
+  "instantaneous_balance_max_error": 4.440892098500626e-16,
+  "ideal_reporter_mean_flux_cv_across_organisms": 0.05685637289915688
+}
