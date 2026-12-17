@@ -1,24 +1,39 @@
-"""One command for the paper's supported from-seed scientific results.
-
-The archived quick reproduction remains scripts/reproduce.py. This command
-regenerates scientific inputs and checks them against the frozen evidence.
-"""
+"""Regenerate the manuscript from the frozen study designs."""
+import argparse
 from pathlib import Path
-import argparse,json,subprocess,sys,time
-R=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workers',type=int,default=6);p.add_argument('--stage',choices=['all','benchmark','development','panels','dv','coarse','validation','reference-summaries','summaries','compare','figures'],default='all');a=p.parse_args()
-if a.workers<1:p.error('workers must be positive')
-commands={
- 'benchmark':['study_from_seed.py','benchmark','--workers',str(a.workers)],
- 'development':['development_cohort.py','--workers',str(a.workers)],
- 'panels':['study_from_seed.py','panels','--workers',str(a.workers)],
- 'dv':['study_from_seed.py','dv','--workers',str(a.workers)],
- 'coarse':['study_from_seed.py','coarse'],
- 'validation':['validation_status.py','--require-complete'],
- 'reference-summaries':['reproduce.py'],
- 'summaries':['reproduce.py','--from-seed'],
- 'compare':['compare_reproductions.py'],
- 'figures':['figures.py','--from-seed']}
-for stage in (commands if a.stage=='all' else [a.stage]):
- print('PAPER STAGE:',stage,flush=True);command=commands[stage];subprocess.run([sys.executable,str(R/'scripts'/command[0]),*command[1:]],check=True)
-print('Requested paper stages complete.',flush=True)
+import subprocess
+import sys
+
+SCRIPTS = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--workers', type=int, default=6)
+parser.add_argument('--validate-archive', action='store_true',
+                    help='Also check historical inputs and compare the simulated arrays')
+studies = ('benchmark', 'development', 'panels', 'dv', 'coarse')
+stages = (*studies, 'summaries', 'validation', 'figures')
+parser.add_argument('--stage', choices=('all', *stages, 'compare', 'reference-summaries'), default='all')
+args = parser.parse_args()
+if args.workers < 1:
+    parser.error('workers must be positive')
+
+def run(script, *options):
+    subprocess.run([sys.executable, str(SCRIPTS / script), *options], check=True)
+
+if args.validate_archive:
+    run('verify.py', '--archive')
+for stage in stages if args.stage == 'all' else [args.stage]:
+    print(f'Running {stage}', flush=True)
+    if stage in studies:
+        options = ['--workers', str(args.workers)]
+        if args.validate_archive:
+            options.append('--validate-archive')
+        if stage == 'development':
+            run('development_cohort.py', *options)
+        else:
+            run('study_from_seed.py', stage, *options)
+    elif stage in ('compare', 'validation'):
+        run('validate.py')
+    elif stage == 'reference-summaries':
+        run('reproduce.py', '--archive')
+    else:
+        run('reproduce.py' if stage == 'summaries' else 'figures.py')

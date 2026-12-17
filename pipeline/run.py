@@ -176,7 +176,7 @@ class Run:
    ax.set(xlabel='Developmental time',title=f'n = {n}',ylim=(-.2,6.2),yticks=range(7))
   axs[0].set_ylabel('Causal loci detected');axs[-1].legend(fontsize=7)
   fig.savefig(self.out/'recovery.png',dpi=180);fig.savefig(self.out/'recovery.svg');plt.close(fig)
- def validate(self):
+ def validate(self, validate_archive=False):
   # Reference comparisons are downstream diagnostics, never inputs to generation or mapping.
   rep=self.cfg['population'];checks={}
   def compare(label,a,b,rtol=0,atol=0):
@@ -184,17 +184,26 @@ class Run:
    np.testing.assert_allclose(a,b,rtol=rtol,atol=atol,equal_nan=True)
    finite=np.isfinite(a)&np.isfinite(b);err=float(np.max(abs(a[finite].astype(float)-b[finite].astype(float)))) if finite.any() else 0.
    checks[label]={'passed':True,'max_absolute_difference':err,'rtol':rtol,'atol':atol}
-  z=np.load(self.out/'measurements.npz');ref=np.load(ROOT/f'data/raw/development/measurements_{rep:02}.npz')
-  for key in ['genotypes','parameters','subsample_order','times']:compare(key,z[key],ref[key])
-  assert np.array_equal(z['names'],ref['names'])
-  compare('all_50_measurements_all_25_ages',z['measurements'],ref['measurements'],rtol=1e-7,atol=1e-7)
-  e=np.load(ROOT/f'data/raw/extended-panel-validation/populations/endpoint_fields_{rep:02}.npz')
-  fields=np.concatenate([np.load(self.out/'fields'/f'{lo:04}_{hi:04}.npy')[:,-1][:,:,self.mask] for lo,hi in self.chunks()])
-  compare('endpoint_fields',fields,e['fields'],rtol=1e-7,atol=1e-7)
+  required=['genetics','measurements',*[f'mapping_n{n}' for n in self.cfg['sample_sizes']]]
+  for lo,hi in self.chunks():
+   required.extend(f'{prefix}_{lo:04}_{hi:04}' for prefix in ('fields','extensions'))
+  for key in required:
+   if not self.done(key):raise RuntimeError(f'Incomplete developmental stage: {key}')
+  z=np.load(self.out/'measurements.npz')
+  if validate_archive:
+   ref=np.load(ROOT/f'data/raw/development/measurements_{rep:02}.npz')
+   for key in ['genotypes','parameters','subsample_order','times']:compare(key,z[key],ref[key])
+   assert np.array_equal(z['names'],ref['names'])
+   compare('all_50_measurements_all_25_ages',z['measurements'],ref['measurements'],rtol=1e-7,atol=1e-7)
+   e=np.load(ROOT/f'data/raw/extended-panel-validation/populations/endpoint_fields_{rep:02}.npz')
+   fields=np.concatenate([np.load(self.out/'fields'/f'{lo:04}_{hi:04}.npy')[:,-1][:,:,self.mask] for lo,hi in self.chunks()])
+   compare('endpoint_fields',fields,e['fields'],rtol=1e-7,atol=1e-7)
   f=np.load(self.out/'fields'/'0000_0020.npy');initial=np.ascontiguousarray(f[0,-1][:,self.mask],dtype=float)
   ideal,A=observations.extensions(initial,z['parameters'][0],return_raw=True)
   frozen=self.panel.extended(A[None],z['parameters'][:1],self.mask,123,124)['ideal'][0]
   compare('extension_port_vs_frozen_observer',ideal,frozen,rtol=1e-7,atol=1e-7)
+  atomic_json(self.out/'completion.json',{'population':rep,'checks':checks})
+  if not validate_archive:return
   for n in self.cfg['sample_sizes']:
    a=np.load(self.out/f'mapping_n{n}.npz');b=np.load(ROOT/f'data/raw/development/mapping_{rep:02}_n{n}.npz')
    for key in ['selected_indices','available']:compare(f'n{n}_{key}',a[key],b[key])
@@ -206,6 +215,7 @@ class Run:
 
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--config',type=Path,default=ROOT/'configs/development_population_01.json');p.add_argument('--out',type=Path,default=ROOT/'build/from_seed/development_01');p.add_argument('--workers',type=int,default=4)
+ p.add_argument('--validate-archive',action='store_true')
  p.add_argument('--stage',choices=['all','genetics','simulate','measure','map','summarize','validate'],default='all');p.add_argument('--n',type=int,choices=[100,250,500,1000]);args=p.parse_args()
  if args.workers<1:p.error('workers must be positive')
  run=Run(args.config.resolve(),args.out.resolve(),args.workers)
@@ -214,6 +224,6 @@ def main():
  if args.stage in ['map','all']:
   for n in ([args.n] if args.n else run.cfg['sample_sizes']):run.mapping(n)
  if args.stage in ['summarize','all']:run.summarize()
- if args.stage in ['validate','all']:run.validate()
+ if args.stage in ['validate','all']:run.validate(args.validate_archive)
 
 if __name__=='__main__':main()

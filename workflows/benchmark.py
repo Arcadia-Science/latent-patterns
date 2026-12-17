@@ -7,7 +7,7 @@ from .benchmark_calibration import column_indices, paper_scan
 from . import benchmark_calibration
 from .common import ROOT,MASK,NBR,NC,sim,solver,Store,save_npz,write_json,check_array,marker_basis,observe,extended,TIMES,NAMES
 
-def run(workers=3):
+def run(workers=3, validate_archive=False):
  cfg=json.loads((ROOT/'configs/benchmark.json').read_text());store=Store('benchmark',cfg,[Path(__file__),Path(benchmark_calibration.__file__)]);seed=cfg['seed'];n=cfg['n'];checks={};fn=solver()
  measurements=store.out/'measurements.npz';fields_path=store.out/'spatial_fields.npz';examples_path=store.out/'six_example_trajectories.npz'
  if not store.done('measurements'):
@@ -40,11 +40,13 @@ def run(workers=3):
   with (store.out/'extended50_ideal.csv').open('w',newline='') as f:
    w=csv.writer(f);w.writerow(['individual_id',*NAMES]);w.writerows([f'F2_{i+1:04}',*row] for i,row in enumerate(np.c_[base,ext['ideal']]))
   store.record('measurements',[measurements,fields_path,examples_path,store.out/'extended50_ideal.csv'],start)
- z=np.load(measurements);old=np.load(ROOT/'data/raw/benchmark/measurements.npz')
- assert np.array_equal(z['names'],old['names'])
- for key in ['genotypes','parameters','measurements']:check_array(checks,key,z[key],old[key])
- check_array(checks,'original_fields',np.load(fields_path)['fields'],np.load(ROOT/'data/raw/benchmark/spatial_fields.npz')['fields'])
- check_array(checks,'six_example_trajectories',np.load(examples_path)['fields'],np.load(ROOT/'data/raw/benchmark/six_example_trajectories.npz')['fields'])
+ z=np.load(measurements)
+ if validate_archive:
+  old=np.load(ROOT/'data/raw/benchmark/measurements.npz')
+  assert np.array_equal(z['names'],old['names'])
+  for key in ['genotypes','parameters','measurements']:check_array(checks,key,z[key],old[key])
+  check_array(checks,'original_fields',np.load(fields_path)['fields'],np.load(ROOT/'data/raw/benchmark/spatial_fields.npz')['fields'])
+  check_array(checks,'six_example_trajectories',np.load(examples_path)['fields'],np.load(ROOT/'data/raw/benchmark/six_example_trajectories.npz')['fields'])
  dest=store.out/'mapping.npz'
  if not store.done('mapping'):
   start=time.perf_counter();G=z['genotypes'];Y=z['measurements'][:,column_indices(z['names'],NAMES)];keep=Y.std(0)>1e-10;Z=Y[:,keep];Z=(Z-Z.mean(0))/np.sqrt(np.sum((Z-Z.mean(0))**2,axis=0));Q=marker_basis(G)
@@ -53,10 +55,11 @@ def run(workers=3):
    d=Q@x;s=d[:1000]**2+d[1000:]**2;return -.5*n*np.log10(np.maximum(1-s,1e-15))
   obs=score(Z);rng=np.random.default_rng(cfg['permutation_seed']);null=np.array([score(Z[rng.permutation(n)]).max(0) for _ in range(cfg['permutations'])]);lod=np.full((1000,Y.shape[1]),np.nan);lod[:,keep]=obs;thr=np.quantile(null.max(1),.95)
   save_npz(dest,lod=lod,names=np.array(NAMES),permutation_maxima=null,variable=keep,joint_threshold=thr,per_trait_threshold=np.quantile(null,.95,axis=0));store.record('mapping',[dest],start)
- z=np.load(dest);old=paper_scan(np.load(ROOT/'data/raw/benchmark/mapping.npz'),NAMES)
- for key in ['lod','permutation_maxima','joint_threshold']:check_array(checks,key,z[key],old[key],rtol=1e-7,atol=1e-7)
- for data,label in [(z,'new'),(old,'old')]:
-  l=data['lod'][[29,239,449,659,834,964]];pv=(1+(data['permutation_maxima'].max(1)[:,None,None]>=l[None]).sum(0))/1000;pv[~np.isfinite(l)]=1
-  if label=='new':pnew=pv
-  else:check_array(checks,'causal_p_values',pnew,pv,rtol=0,atol=0)
- write_json(store.out/'validation.json',dict(status='passed',checks=checks));print('VALIDATED benchmark and 50-measurement calibration family.',flush=True)
+ if validate_archive:
+  z=np.load(dest);old=paper_scan(np.load(ROOT/'data/raw/benchmark/mapping.npz'),NAMES)
+  for key in ['lod','permutation_maxima','joint_threshold']:check_array(checks,key,z[key],old[key],rtol=1e-7,atol=1e-7)
+  for data,label in [(z,'new'),(old,'old')]:
+   l=data['lod'][[29,239,449,659,834,964]];pv=(1+(data['permutation_maxima'].max(1)[:,None,None]>=l[None]).sum(0))/1000;pv[~np.isfinite(l)]=1
+   if label=='new':pnew=pv
+   else:check_array(checks,'causal_p_values',pnew,pv,rtol=0,atol=0)
+  write_json(store.out/'validation.json',dict(status='passed',checks=checks));print('VALIDATED benchmark and 50-measurement calibration family.',flush=True)

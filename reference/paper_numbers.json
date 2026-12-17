@@ -1,0 +1,89 @@
+{
+  "benchmark": {
+    "n": 1000,
+    "estimable_pairs": 294,
+    "calibration_columns": 49,
+    "threshold": 5.186994677057346,
+    "locus_counts": {
+      "a": 32,
+      "b": 24,
+      "Du": 40,
+      "Dv": 37,
+      "k": 7,
+      "mu": 11
+    },
+    "lod_quantiles": [
+      0.024304624734971438,
+      1.0615522485073374,
+      5.963671357469522,
+      38.89947356674026,
+      657.054171632178
+    ],
+    "cv_quantiles": [
+      0.0,
+      0.3609143251241736,
+      0.5769974086128997,
+      0.7367821377622913,
+      1.1584716541402433
+    ]
+  },
+  "replicates": [
+    {
+      "n": 100,
+      "mean_recovered": 1.101,
+      "median_pair_median_lod": 0.8783904016017914,
+      "median_pair_iqr": 0.9829090908169746,
+      "median_pair_normalized_iqr": 0.009829090908169746
+    },
+    {
+      "n": 250,
+      "mean_recovered": 1.804,
+      "median_pair_median_lod": 1.6325690746307373,
+      "median_pair_iqr": 1.1307054981589317,
+      "median_pair_normalized_iqr": 0.004522821992635727
+    },
+    {
+      "n": 500,
+      "mean_recovered": 2.386,
+      "median_pair_median_lod": 3.1715049743652344,
+      "median_pair_iqr": 1.8570972084999084,
+      "median_pair_normalized_iqr": 0.0037141944169998167
+    },
+    {
+      "n": 1000,
+      "mean_recovered": 2.959,
+      "median_pair_median_lod": 5.8249194622039795,
+      "median_pair_iqr": 2.4532535672187805,
+      "median_pair_normalized_iqr": 0.0024532535672187805
+    }
+  ],
+  "normalized_iqr_reduction_percent": 75.04089045325968,
+  "panel_recovery": {
+    "1": 0.3430555555555556,
+    "2": 0.4713888888888889,
+    "3": 0.5608333333333334,
+    "4": 0.6341666666666667,
+    "5": 0.6780555555555555,
+    "6": 0.708888888888889,
+    "7": 0.7325,
+    "8": 0.7551388888888889,
+    "9": 0.7704166666666667,
+    "10": 0.7838888888888889,
+    "15": 0.8361111111111112,
+    "20": 0.8713888888888889,
+    "25": 0.8990277777777779,
+    "30": 0.923611111111111,
+    "35": 0.94375,
+    "40": 0.9656944444444444,
+    "45": 0.9806944444444444,
+    "50": 1.0
+  },
+  "dv_fresh": {
+    "U": 0,
+    "green": 0,
+    "joint": 7,
+    "residual": 6
+  },
+  "parameter_prediction_source": "Frozen nested leave-population-out predictions. This quick command does not refit ridge models; scripts/refit_parameters.py does.",
+  "checks": "Benchmark counts, nested samples, endpoint p-values, replicate summaries, panel curves, Dv counts, and coefficient identities checked."
+}

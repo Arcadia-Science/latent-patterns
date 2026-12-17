@@ -44,25 +44,31 @@ def map_population(data, architecture, orders, cfg):
     counts = np.stack([(null >= row).sum(axis=0) for row in causal]).astype(np.uint16)
     return dict(causal_lod=causal, null_maxima=null, ranks=ranks, exceedances=counts), checks
 
-def run(workers=3,only_population=False):
+def run(workers=3,only_population=False, validate_archive=False):
  cfg=json.loads((ROOT/'configs/panel_recovery.json').read_text());store=Store('panels',cfg,[Path(__file__),Path(panel_mapping.__file__)])
  aa=architecture_draws(cfg);write_json(store.out/'architectures.json',aa)
  rng=np.random.default_rng(cfg['ordering_seed']);orders=np.stack([rng.permutation(50) for _ in range(cfg['orderings'])]);np.save(store.out/'orderings.npy',orders)
- checks={};check_array(checks,'orderings',orders,np.load(ROOT/'data/raw/panels/orderings.npy'),rtol=0,atol=0)
+ checks={}
+ if validate_archive:
+  check_array(checks,'orderings',orders,np.load(ROOT/'data/raw/panels/orderings.npy'),rtol=0,atol=0)
  for a in aa:
   for rep in range(cfg['replicates']):
    name=f"{a['name']}_{rep}";out=store.out/name;out.mkdir(exist_ok=True);dest=out/'population.npz'
    if not store.done(name+'_population'):
     start=time.perf_counter();save_npz(dest,**population(a,rep,cfg,workers));store.record(name+'_population',[dest],start)
-   z=np.load(dest);old=np.load(ROOT/f'data/raw/panels/{name}/population.npz')
-   for key in ['genotypes','parameters','measurements']:check_array(checks,name+'_'+key,z[key],old[key])
+   z=np.load(dest)
+   if validate_archive:
+    old=np.load(ROOT/f'data/raw/panels/{name}/population.npz')
+    for key in ['genotypes','parameters','measurements']:check_array(checks,name+'_'+key,z[key],old[key])
    print('REGENERATED',name,flush=True)
    if only_population:continue
    curve=out/'curve.npz'
    if not store.done(name+'_curve'):
     start=time.perf_counter();scan,diag=map_population(z,a,orders,cfg)
     save_npz(curve,**scan);write_json(out/'mapping_checks.json',diag);store.record(name+'_curve',[curve,out/'mapping_checks.json'],start)
-   with np.load(curve) as result, np.load(ROOT/f'evidence/panels/ideal/{name}.npz') as ref:
-    for key in ['exceedances','ranks']:check_array(checks,name+'_'+key,result[key],ref[key],rtol=0,atol=0)
-   print('VALIDATED panel curve',name,flush=True)
- write_json(store.out/('population_validation.json' if only_population else 'validation.json'),dict(status='passed',checks=checks))
+   if validate_archive:
+    with np.load(curve) as result, np.load(ROOT/f'evidence/panels/ideal/{name}.npz') as ref:
+     for key in ['exceedances','ranks']:check_array(checks,name+'_'+key,result[key],ref[key],rtol=0,atol=0)
+   print('Completed panel curve',name,flush=True)
+ if validate_archive:
+  write_json(store.out/('population_validation.json' if only_population else 'validation.json'),dict(status='passed',checks=checks))

@@ -1,0 +1,57 @@
+"""Independently compare generated manuscript outputs with the frozen publication baseline."""
+import json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+if __package__:
+    from .verify import verify, ROOT
+else:
+    from verify import verify, ROOT
+
+TABLES = ('benchmark_mapping', 'coarse_coefficients', 'coarse_recovery', 'developmental_recovery',
+          'dv_background', 'dv_background_summary', 'dv_fresh', 'measurement_recovery', 'panel_curves',
+          'panel_population_curves', 'parameter_prediction', 'replicate_endpoint_counts', 'replicate_endpoint_lod')
+TOL = 1e-7
+
+def compare_numbers(expected, actual, key=''):
+    if isinstance(expected, dict):
+        assert expected.keys() == actual.keys(), key
+        for name, value in expected.items():
+            if name not in ('parameter_prediction_source', 'checks'):  # prose describing input provenance
+                compare_numbers(value, actual[name], f'{key}.{name}')
+    elif isinstance(expected, list):
+        assert len(expected) == len(actual), key
+        for i, value in enumerate(expected):
+            compare_numbers(value, actual[i], f'{key}[{i}]')
+    elif isinstance(expected, float):
+        np.testing.assert_allclose(actual, expected, rtol=TOL, atol=TOL, err_msg=key)
+    else:
+        assert expected == actual, key
+
+def validate(root=ROOT):
+    verify(root)
+    reference = root / 'reference'
+    paper = root / 'build/from_seed/paper'
+    compare_numbers(json.loads((reference/'paper_numbers.json').read_text()),
+                    json.loads((paper/'paper_numbers.json').read_text()))
+    results = {}
+    for name in TABLES:
+        expected = pd.read_csv(reference/'tables'/f'{name}.csv.gz')
+        actual = pd.read_csv(paper/f'{name}.csv')
+        assert expected.columns.equals(actual.columns) and expected.shape == actual.shape, name
+        maximum = 0.
+        for col in expected:
+            a, b = expected[col], actual[col]
+            assert a.isna().equals(b.isna()), (name, col, 'missingness')
+            if pd.api.types.is_float_dtype(a) and col not in ('detected_populations', 'scale', 'adjusted_p', 'p'):
+                np.testing.assert_allclose(b, a, rtol=TOL, atol=TOL, equal_nan=True, err_msg=f'{name}.{col}')
+                maximum = max(maximum, (a-b).abs().max())
+            else:
+                np.testing.assert_array_equal(b.to_numpy(), a.to_numpy(), err_msg=f'{name}.{col}')
+        results[name] = dict(rows=len(actual), max_absolute_error=maximum)
+    report = dict(status='passed', tables=results, rtol=TOL, atol=TOL)
+    (paper/'table_comparison.json').write_text(json.dumps(report, indent=2)+'\n')
+    return report
+
+if __name__ == '__main__':
+    print(json.dumps(validate(), indent=2))

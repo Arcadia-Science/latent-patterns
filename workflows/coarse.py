@@ -12,11 +12,21 @@ LOCI=['a','b','Du','Dv','k','mu'];MARKERS=[29,239,449,659,834,964]
 
 def endpoint_population(rep):
  out=ROOT/f'build/from_seed/development_{rep:02}'
- if not (out/'validation.json').exists():raise RuntimeError(f'Developmental population {rep} must finish and validate before coarse acquisition.')
+ from pipeline.run import digest
+ if not (out/'completion.json').is_file():raise RuntimeError(f'Complete developmental population {rep} before coarse acquisition.')
+ stages=json.loads((out/'stages.json').read_text())
+ def verify(key,path):
+  if stages.get(key,{}).get('files',{}).get(str(path.relative_to(out))) != digest(path):
+   raise RuntimeError(f'Invalid developmental checkpoint: {path}')
+ verify('genetics',out/'genetics.npz')
  z=np.load(out/'genetics.npz');ix=z['subsample_order'][:250];F=np.empty((250,2,int(MASK.sum())),dtype=np.float32)
+ covered=np.zeros(len(ix),int)
  for path in sorted((out/'fields').glob('*.npy')):
   lo,hi=map(int,path.stem.split('_'));use=np.flatnonzero((ix>=lo)&(ix<hi))
+  verify(f'fields_{path.stem}',path)
+  covered[use]+=1
   if len(use):F[use]=np.load(path,mmap_mode='r')[ix[use]-lo,-1][:,:,MASK]
+ if not np.all(covered==1):raise RuntimeError(f'Incomplete or overlapping endpoint fields for population {rep}')
  return ix,z['genotypes'][ix],z['parameters'][ix],F.astype(float)
 
 def acquire(rep,ix,P,F,widths):
@@ -63,10 +73,11 @@ def compare_frame(checks,label,new,old,keys,columns,atol=1e-7):
  assert a[keys].equals(b[keys]),(label,'row identifiers differ')
  check_array(checks,label,a[columns].to_numpy(),b[columns].to_numpy(),rtol=1e-7,atol=atol)
 
-def run(available_only=False):
+def run(available_only=False, validate_archive=False):
  cfg=json.loads((ROOT/'configs/coarse.json').read_text());store=Store('coarse',cfg,[Path(__file__),Path(parameter_prediction.__file__)]);checks={};allrows=[];alldec=[];allcoef=[];allbalance=[];fields=[];parameters=[];groups=[]
- oldmapping=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/mapping.csv');oldcoef=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/coefficient_decomposition.csv');oldbalance=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/balance.csv')
- reps=[p for p in cfg['populations'] if (ROOT/f'build/from_seed/development_{p:02}/validation.json').exists()] if available_only else cfg['populations']
+ if validate_archive:
+  oldmapping=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/mapping.csv');oldcoef=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/coefficient_decomposition.csv');oldbalance=pd.read_csv(ROOT/'evidence/k-measurement-mechanism/balance.csv')
+ reps=[p for p in cfg['populations'] if (ROOT/f'build/from_seed/development_{p:02}/completion.json').exists()] if available_only else cfg['populations']
  for rep in reps:
   ix,G,P,F=endpoint_population(rep);key=f'population_{rep:02}';out=store.out/key;out.mkdir(exist_ok=True)
   if not store.done(key):
@@ -79,22 +90,26 @@ def run(available_only=False):
    for df,name in [(balance,'balance'),(dec,'decomposition'),(pd.DataFrame(rows),'mapping'),(coef,'coefficients')]:df.to_csv(out/f'{name}.csv',index=False)
    store.record(key,[out/'mapping.npz',*[out/f'{s}.csv' for s in ['balance','decomposition','mapping','coefficients']]],start)
   rows=pd.read_csv(out/'mapping.csv');coef=pd.read_csv(out/'coefficients.csv');balance=pd.read_csv(out/'balance.csv');dec=pd.read_csv(out/'decomposition.csv')
-  compare_frame(checks,key+'_mapping',rows,oldmapping[oldmapping.population==rep],['population','measurement','locus'],['lod','p','genome_only_p'])
-  compare_frame(checks,key+'_decisions',rows,oldmapping[oldmapping.population==rep],['population','measurement','locus'],['detected'],atol=0)
-  compare_frame(checks,key+'_coefficients',coef,oldcoef[oldcoef.population==rep],['population','block_width','locus','effect'],['native','variance','covariance','coarse','identity_residual'])
-  compare_frame(checks,key+'_balance',balance,oldbalance[oldbalance.population==rep],['population','individual_index'],['relative_V_balance','relative_U_balance','moment','rate','b','k'])
-  allrows.append(rows);allcoef.append(coef);allbalance.append(balance);alldec.append(dec);fields.append(F);parameters.append(P);groups.extend([rep]*len(P));print('VALIDATED coarse population',rep,flush=True)
+  if validate_archive:
+   compare_frame(checks,key+'_mapping',rows,oldmapping[oldmapping.population==rep],['population','measurement','locus'],['lod','p','genome_only_p'])
+   compare_frame(checks,key+'_decisions',rows,oldmapping[oldmapping.population==rep],['population','measurement','locus'],['detected'],atol=0)
+   compare_frame(checks,key+'_coefficients',coef,oldcoef[oldcoef.population==rep],['population','block_width','locus','effect'],['native','variance','covariance','coarse','identity_residual'])
+   compare_frame(checks,key+'_balance',balance,oldbalance[oldbalance.population==rep],['population','individual_index'],['relative_V_balance','relative_U_balance','moment','rate','b','k'])
+  allrows.append(rows);allcoef.append(coef);allbalance.append(balance);alldec.append(dec);fields.append(F);parameters.append(P);groups.extend([rep]*len(P));print('Completed coarse population',rep,flush=True)
  if available_only:
   write_json(store.out/'partial_validation.json',dict(status='partial',populations=reps,checks=checks));return
  for data,name in [(allrows,'mapping'),(allcoef,'coefficient_decomposition'),(allbalance,'balance'),(alldec,'decomposition')]:pd.concat(data,ignore_index=True).to_csv(store.out/f'{name}.csv',index=False)
  F=np.concatenate(fields);truth=np.log(np.concatenate(parameters));g=np.array(groups);predrows=[];alpharows=[]
- old=pd.read_csv(ROOT/'evidence/coarse-graining/parameter_recovery.csv');old=old[old.model=='phenotype']
+ if validate_archive:
+  old=pd.read_csv(ROOT/'evidence/coarse-graining/parameter_recovery.csv');old=old[old.model=='phenotype']
  for width in cfg['widths']:
   key=f'prediction_w{width}';path=store.out/f'prediction_w{width}.npz'
   if not store.done(key):
    start=time.perf_counter();X=parameter_prediction.descriptors(F,MASK,width);pred,chosen=parameter_prediction.outer_predictions(X,truth,g)
    save_npz(path,predicted=pred,truth=truth,population=g,chosen=np.array(chosen));store.record(key,[path],start)
   z=np.load(path);metrics=parameter_prediction.metrics(truth,z['predicted'],g,width,'phenotype');predrows.extend(metrics);alpharows.extend(dict(width=width,population=int(p),alpha=a) for p,a in z['chosen'])
-  compare_frame(checks,key,pd.DataFrame(metrics),old[old.width==width],['width','model','parameter'],['r2'],atol=1e-8);print('VALIDATED parameter refit width',width,flush=True)
+  if validate_archive:
+   compare_frame(checks,key,pd.DataFrame(metrics),old[old.width==width],['width','model','parameter'],['r2'],atol=1e-8);print('VALIDATED parameter refit width',width,flush=True)
  pd.DataFrame(predrows).to_csv(store.out/'parameter_recovery.csv',index=False);pd.DataFrame(alpharows).to_csv(store.out/'selected_alpha.csv',index=False)
- write_json(store.out/'validation.json',dict(status='passed',populations=20,organisms=5000,checks=checks))
+ if validate_archive:
+  write_json(store.out/'validation.json',dict(status='passed',populations=20,organisms=5000,checks=checks))
