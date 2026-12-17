@@ -29,7 +29,7 @@ def compare_numbers(expected, actual, key=''):
     else:
         np.testing.assert_equal(actual, expected, err_msg=key)
 
-def validate(root=ROOT):
+def compare_results(root):
     verify(root)
     reference = root / 'reference'
     paper = root / 'build/from_seed/paper'
@@ -52,9 +52,27 @@ def validate(root=ROOT):
             else:
                 np.testing.assert_array_equal(b.to_numpy(), a.to_numpy(), err_msg=f'{name}.{col}')
         results[name] = dict(rows=len(actual), max_absolute_error=maximum)
-    report = dict(status='passed', tables=results, rtol=TOL, atol=TOL)
-    (paper/'table_comparison.json').write_text(json.dumps(report, indent=2)+'\n')
+    return dict(status='passed', tables=results, rtol=TOL, atol=TOL)
+
+
+def validate(root=ROOT):
+    paper = root/'build/from_seed/paper'
+    path = paper/'table_comparison.json'
+    try:
+        report = compare_results(root)
+    except (AssertionError, OSError, KeyError, ValueError, TypeError) as error:
+        if paper.is_dir():
+            write_report(path, dict(status='failed', error=str(error)))
+        raise
+    write_report(path, report)
     return report
+
+
+def write_report(path, report):
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(report, indent=2)+'\n')
+    temp.replace(path)
+
 
 if __name__ == '__main__':
     print(json.dumps(validate(), indent=2))

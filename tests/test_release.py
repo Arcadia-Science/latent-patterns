@@ -37,8 +37,21 @@ class ReleaseTests(unittest.TestCase):
             validate(self.root)
 
     def test_missing_table_rejected(self):
+        validate(self.root)
         (self.paper/'panel_curves.csv').unlink()
         with self.assertRaises(FileNotFoundError):
+            validate(self.root)
+
+        import json
+        self.assertEqual(json.loads((self.paper/'table_comparison.json').read_text())['status'], 'failed')
+
+    def test_altered_summary_rejected(self):
+        import json
+        path = self.paper/'paper_numbers.json'
+        summary = json.loads(path.read_text())
+        summary['benchmark']['threshold'] += 0.01
+        path.write_text(json.dumps(summary))
+        with self.assertRaises(AssertionError):
             validate(self.root)
 
     def test_altered_count_rejected(self):
