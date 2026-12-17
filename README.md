@@ -1,65 +1,30 @@
 # Latent Patterns
 
-Latent Patterns simulates reaction–diffusion development in F2 populations to study how measurement choice, developmental timing and acquisition resolution affect genetic discovery.
+Code and figures for *What makes a biological measurement informative?* The study simulates reaction–diffusion development in F2 populations and asks how the choice of assay, developmental age, and spatial resolution affects genetic discovery.
 
-[Browse the figures](figures/) · [Find the data and code for a figure](docs/figure_sources.csv) · [Explore the arrays](docs/data_access.md)
+## Reproduce the paper
 
-## Installation
-
-The code accompanies *What makes a biological measurement informative?* Use Python 3.12 and a C compiler available as `cc`. From the repository root:
-
-```sh
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.lock.txt
-python scripts/verify.py
-```
-
-## Try one individual
-
-```sh
-python scripts/smoke_simulator.py
-```
-
-Open `build/simulator_smoke/measurements.csv` for all 50 measurements and `development.png` for four developmental ages. This illustrative run generates one individual's fields using the seeded developmental genotype population. The full experiment calculates acquisition noise across the entire population.
-
-## Reproduce the manuscript
+[Install the environment and run the demonstration](docs/SETUP.md). The demo follows one developing individual and produces a table of all 50 measurements. With the environment active, regenerate the populations, analyses, tables, and seven scientific figures from seeds:
 
 ```sh
 python scripts/paper_pipeline.py --workers 6
 ```
 
-Allow at least 10 GB of free working space in addition to the environment. A clean six-worker run on arm64 macOS took 1 hour 42 minutes and used 6.7 GiB for generated study outputs. Runtime varies with hardware. The command generates the benchmark, 20 developmental populations, random panels, Dv experiments and spatial-resolution analyses, then writes and validates 13 tables and renders seven scientific figures. Rerun the same command to resume. Generated data stay under `build/`. The reaction schematic and conceptual assay illustration are author artwork.
+A clean six-worker run on arm64 macOS took 1 hour 42 minutes. Allow at least 10 GB of free working space. Generated tables and plots are under `build/from_seed/paper/`. [Validation results](docs/release_validation.md)
 
-After a run, validate or plot independently:
+## Explore the analyses
 
-```sh
-python scripts/validate.py
-python scripts/figures.py
-```
-
-Find the tables and numerical comparison report in `build/from_seed/paper/` and plots in its `figures/` directory. The [pipeline guide](docs/full_pipeline.md) lists individual stages. The [reference guide](reference/README.md) documents the independent numerical baseline and tolerances.
-
-## Repository guide
-
-| To find | Go to |
+| Reader question | Starting point |
 |---|---|
-| Data figures and captions | [figures/](figures/) |
-| The 50 assays and their definitions | [definitions/](definitions/) |
-| Study parameters and random seeds | [configs/](configs/) |
-| Population genetics, molecular fields and assays | [simulator/](simulator/) |
-| Developmental time series and mapping | [pipeline/](pipeline/) |
-| Benchmark, panel, intervention and coarse-acquisition analyses | [workflows/](workflows/) |
-| Reference values used to reproduce and validate results | [reference/](reference/) |
-| Runnable commands and regression tests | [scripts/](scripts/) and [tests/](tests/) |
+| Which code and simulated population produced this figure? | [Figure and analysis guide](figures/README.md) |
+| What does each of the 50 measurements represent? | [Measurement definitions](definitions/measurement_definitions.csv) |
+| How were populations sampled and associations calibrated? | [Cohorts and calibration](docs/cohorts_and_calibration.csv) |
+| How do I read the arrays or rerun one study? | [Generated data](docs/data_access.md) · [Pipeline stages](docs/full_pipeline.md) |
+| Which numerical results are checked? | [Reference tables and tolerances](reference/README.md) |
 
 ## Adapt the simulation
 
 Start with the relevant study in `configs/` and its cohort and calibration description in [docs/cohorts_and_calibration.csv](docs/cohorts_and_calibration.csv). Measurement definitions are indexed in `definitions/`; the numerical observers live in `simulator/` and `pipeline/observations.py`. The manuscript workflows enforce their published dimensions and sampling designs. For a different design, use a separate checkout and update the associated configuration checks, observer and analysis together.
-
-## Historical archive
-
-With the historical files mounted under `data/raw/`, `python scripts/paper_pipeline.py --validate-archive` also compares regenerated arrays with those files. To summarize and plot the archive directly, run `python scripts/reproduce.py --archive` followed by `python scripts/figures.py --archive`. Both write under `build/`.
 
 ## Data availability
 
