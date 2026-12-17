@@ -1,6 +1,5 @@
 """Independently compare generated manuscript outputs with the frozen publication baseline."""
 import json
-from pathlib import Path
 import numpy as np
 import pandas as pd
 if __package__:
@@ -15,18 +14,20 @@ TOL = 1e-7
 
 def compare_numbers(expected, actual, key=''):
     if isinstance(expected, dict):
-        assert expected.keys() == actual.keys(), key
+        if expected.keys() != actual.keys():
+            raise ValueError(f"Summary keys differ at {key}")
         for name, value in expected.items():
             if name not in ('parameter_prediction_source', 'checks'):  # prose describing input provenance
                 compare_numbers(value, actual[name], f'{key}.{name}')
     elif isinstance(expected, list):
-        assert len(expected) == len(actual), key
+        if len(expected) != len(actual):
+            raise ValueError(f"Summary length differs at {key}")
         for i, value in enumerate(expected):
             compare_numbers(value, actual[i], f'{key}[{i}]')
     elif isinstance(expected, float):
         np.testing.assert_allclose(actual, expected, rtol=TOL, atol=TOL, err_msg=key)
     else:
-        assert expected == actual, key
+        np.testing.assert_equal(actual, expected, err_msg=key)
 
 def validate(root=ROOT):
     verify(root)
@@ -38,11 +39,13 @@ def validate(root=ROOT):
     for name in TABLES:
         expected = pd.read_csv(reference/'tables'/f'{name}.csv.gz')
         actual = pd.read_csv(paper/f'{name}.csv')
-        assert expected.columns.equals(actual.columns) and expected.shape == actual.shape, name
+        if not expected.columns.equals(actual.columns) or expected.shape != actual.shape:
+            raise ValueError(f"{name}: columns or dimensions differ")
         maximum = 0.
         for col in expected:
             a, b = expected[col], actual[col]
-            assert a.isna().equals(b.isna()), (name, col, 'missingness')
+            if not a.isna().equals(b.isna()):
+                raise ValueError(f'{name}.{col}: missingness differs')
             if pd.api.types.is_float_dtype(a) and col not in ('detected_populations', 'scale', 'adjusted_p', 'p'):
                 np.testing.assert_allclose(b, a, rtol=TOL, atol=TOL, equal_nan=True, err_msg=f'{name}.{col}')
                 maximum = max(maximum, (a-b).abs().max())

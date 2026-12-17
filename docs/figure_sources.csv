@@ -1,15 +1,15 @@
 figure,scope,primary_source,runnable_entrypoint,notes
-1,model and tissue diversity,data/raw/benchmark,scripts/figures.py,"data panels reproducible; reaction cartoon supplied as author artwork"
-2,assay classes,definitions/measurement_definitions.csv,author artwork,"illustrative measurement technologies; not an instrument simulation"
-3,measurement distributions,data/raw/benchmark/extended50_ideal.csv,scripts/figures.py,"50 outputs; row-peak normalization; constant row explicit"
-4,benchmark locus mapping,data/raw/benchmark/mapping.npz,scripts/reproduce.py; scripts/figures.py,"genome x 49 variable assays among the 50 displayed"
-5,LOD and sample-size variability,data/raw/benchmark;data/raw/development,scripts/reproduce.py; scripts/figures.py,"benchmark and replicate correction families differ"
-6,development,data/raw/development,scripts/reproduce.py; scripts/figures.py,"25 repeated ages; 4 nested sample sizes; availability masks retained"
-7A,panel-size recovery,data/raw/panels; evidence/panels/ideal,scripts/calibrate_ideal_panels.py; scripts/reproduce.py; scripts/figures.py,"three independent-effect architectures; ideal13 acquisition"
-7B,shared measurement variation,evidence/dv-complementarity-mechanism/saved_points.csv,scripts/figures.py,"pilot geometry; original and adjusted orange scatter; no genotype coloring"
-7C,fresh Dv confirmation,data/raw/dv-complementarity-mechanism/fresh,scripts/reproduce.py; scripts/figures.py,"10 fresh populations; one architecture"
-7D,Dv background intervention,data/raw/dv-masking-intervention/populations,scripts/reproduce.py; scripts/figures.py,"20 paired sets; genome x16 family"
-8A,coarse image examples,data/raw/benchmark/spatial_fields.npz,scripts/figures.py,"illustrative F2_0346; 8 widths; shared grayscale scale"
-8B,locus recovery,evidence/k-measurement-mechanism/mapping.csv,scripts/reproduce.py; scripts/paper_pipeline.py --stage coarse,"quick summary versus full recalibration are separate"
-8C,coefficient identity,evidence/k-measurement-mechanism/coefficient_decomposition.csv,scripts/reproduce.py,"block width 5; additive marker effects"
-8D,parameter prediction,data/raw/extended-panel-validation/populations,scripts/refit_parameters.py,"14 features; phenotype-only; nested population validation; log parameters"
+1,model and tissue diversity,build/from_seed/benchmark,scripts/paper_pipeline.py; scripts/figures.py,data panels reproducible; reaction cartoon supplied as author artwork
+2,assay classes,definitions/measurement_definitions.csv,author artwork,illustrative measurement technologies; not an instrument simulation
+3,measurement distributions,build/from_seed/benchmark/extended50_ideal.csv,scripts/paper_pipeline.py; scripts/figures.py,50 outputs; row-peak normalization; constant row explicit
+4,benchmark locus mapping,build/from_seed/benchmark/mapping.npz,scripts/paper_pipeline.py; scripts/figures.py,genome x 49 variable assays among the 50 displayed
+5,LOD and sample-size variability,build/from_seed/benchmark; development_01..20,scripts/paper_pipeline.py; scripts/figures.py,benchmark and replicate correction families differ
+6,development,build/from_seed/development_01..20,scripts/paper_pipeline.py; scripts/figures.py,25 repeated ages; 4 nested sample sizes; availability masks retained
+7A,panel-size recovery,build/from_seed/panels,scripts/paper_pipeline.py; scripts/figures.py,three independent-effect architectures; ideal13 acquisition
+7B,shared measurement variation,build/from_seed/paper/dv_pilot_points.csv,scripts/paper_pipeline.py; scripts/figures.py,pilot geometry; original and adjusted orange scatter; no genotype coloring
+7C,fresh Dv confirmation,build/from_seed/dv/fresh,scripts/paper_pipeline.py; scripts/figures.py,10 fresh populations; one architecture
+7D,Dv background intervention,build/from_seed/dv/background,scripts/paper_pipeline.py; scripts/figures.py,20 paired sets; genome x16 family
+8A,coarse image examples,build/from_seed/benchmark/spatial_fields.npz,scripts/paper_pipeline.py; scripts/figures.py,illustrative F2_0346; 8 widths; shared grayscale scale
+8B,locus recovery,build/from_seed/coarse/mapping.csv,scripts/paper_pipeline.py; scripts/figures.py,single-measurement locus mapping; genome x ten outcomes
+8C,coefficient identity,build/from_seed/coarse/coefficient_decomposition.csv,scripts/paper_pipeline.py; scripts/figures.py,block width 5; additive marker effects
+8D,parameter prediction,build/from_seed/coarse/parameter_recovery.csv,scripts/paper_pipeline.py; scripts/figures.py,14 features; phenotype-only; nested population validation; log parameters

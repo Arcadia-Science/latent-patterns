@@ -1,6 +1,6 @@
 # Working with the regenerated data
 
-Run commands from the repository root. The full pipeline writes under `build/from_seed/`; the archived-data summary command writes under `build/`. Keep these two sources explicit when reporting results.
+Run commands from the repository root. The full pipeline writes under `build/from_seed/`; the optional `python scripts/reproduce.py --archive` command writes under `build/`. Keep these two sources explicit when reporting results.
 
 ## Paper tables
 
@@ -20,6 +20,8 @@ The denominator is 20 populations. An unavailable assay-age combination is not a
 
 ```python
 import numpy as np
+
+import pandas as pd
 
 with np.load('build/from_seed/development_01/measurements.npz') as z:
     values = z['measurements']  # individuals × ages × measurements

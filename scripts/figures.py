@@ -4,7 +4,13 @@ Optional ARCADIA_FONT_DIR supplies locally licensed/installed fonts.
 from pathlib import Path
 import os,csv,json
 import argparse
-parser=argparse.ArgumentParser();group=parser.add_mutually_exclusive_group();group.add_argument('--from-seed',dest='from_seed',action='store_true');group.add_argument('--archive',dest='from_seed',action='store_false');parser.set_defaults(from_seed=True);args=parser.parse_args()
+parser = argparse.ArgumentParser(description=__doc__)
+group = parser.add_mutually_exclusive_group()
+group.add_argument('--from-seed', dest='from_seed', action='store_true')
+group.add_argument('--archive', dest='from_seed', action='store_false',
+                   help='Use historical archived inputs')
+parser.set_defaults(from_seed=True)
+args = parser.parse_args()
 R=Path(__file__).resolve().parents[1];B=R/'build/from_seed/paper' if args.from_seed else R/'build';O=B/'figures';O.mkdir(parents=True,exist_ok=True)
 BENCH=R/'build/from_seed/benchmark' if args.from_seed else R/'data/raw/benchmark'
 os.environ.setdefault('MPLCONFIGDIR',str(B/'mpl'))

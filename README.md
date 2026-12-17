@@ -4,34 +4,41 @@ Latent Patterns simulates reaction–diffusion development in F2 populations to 
 
 [Browse the figures](figures/) · [Find the data and code for a figure](docs/figure_sources.csv) · [Explore the arrays](docs/data_access.md)
 
-## Reproduce the results
+## Installation
 
-Both reproduction paths require the frozen input archive in `data/raw/`. The archive is about 0.9 GB and is currently available locally. A public download is pending. The figures, assay definitions and analysis code can be browsed directly in this repository.
-
-From the repository root, install the Python 3.12 environment and verify the inputs:
+The code accompanies *What makes a biological measurement informative?* Use Python 3.12 and a C compiler available as `cc`. From the repository root:
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/verify.py
+source .venv/bin/activate
+python -m pip install -r requirements.lock.txt
+python scripts/verify.py
 ```
 
-**Rebuild the tables and figures from saved observations and scans.**
+## Try one individual
 
 ```sh
-.venv/bin/python scripts/reproduce.py
-.venv/bin/python scripts/figures.py
+python scripts/smoke_simulator.py
 ```
 
-The numerical summaries are in `build/paper_numbers.json`, the 13 tables are in `build/`, and the plots are in `build/figures/`.
+Open `build/simulator_smoke/measurements.csv` for all 50 measurements and `development.png` for four developmental ages. This illustrative run generates one individual's fields using the seeded developmental genotype population. The full experiment calculates acquisition noise across the entire population.
 
-**Regenerate the simulations and analyses from seeds.** This path also requires a C compiler (`cc`) and about 10 GB of free space for generated files.
+## Reproduce the manuscript
 
 ```sh
-.venv/bin/python scripts/paper_pipeline.py --workers 6
+python scripts/paper_pipeline.py --workers 6
 ```
 
-The pipeline writes checkpoints under `build/from_seed/` and compares the regenerated tables with the archived-data results. See the [pipeline guide](docs/full_pipeline.md) for individual study commands and the [cohort and calibration table](docs/cohorts_and_calibration.csv) for the populations and permutation tests behind each figure.
+Allow several hours and at least 10 GB of free working space in addition to the environment. The command generates the benchmark, 20 developmental populations, random panels, Dv experiments and spatial-resolution analyses, then writes and validates 13 tables and renders seven scientific figures. Rerun the same command to resume. Generated data stay under `build/`. The reaction schematic and conceptual assay illustration are author artwork.
+
+After a run, validate or plot independently:
+
+```sh
+python scripts/validate.py
+python scripts/figures.py
+```
+
+Find the tables and numerical comparison report in `build/from_seed/paper/` and plots in its `figures/` directory. The [pipeline guide](docs/full_pipeline.md) lists individual stages. The [reference guide](reference/README.md) documents the independent numerical baseline and tolerances.
 
 ## Repository guide
 
@@ -43,7 +50,15 @@ The pipeline writes checkpoints under `build/from_seed/` and compares the regene
 | Population genetics, molecular fields and assays | [simulator/](simulator/) |
 | Developmental time series and mapping | [pipeline/](pipeline/) |
 | Benchmark, panel, intervention and coarse-acquisition analyses | [workflows/](workflows/) |
-| Reference values used to reproduce and validate results | [evidence/](evidence/) |
+| Reference values used to reproduce and validate results | [reference/](reference/) |
 | Runnable commands and regression tests | [scripts/](scripts/) and [tests/](tests/) |
+
+## Adapt the simulation
+
+Start with the relevant study in `configs/` and its cohort and calibration description in [docs/cohorts_and_calibration.csv](docs/cohorts_and_calibration.csv). Measurement definitions are indexed in `definitions/`; the numerical observers live in `simulator/` and `pipeline/observations.py`. The manuscript workflows enforce their published dimensions and sampling designs. For a different design, use a separate checkout and update the associated configuration checks, observer and analysis together.
+
+## Historical archive
+
+With the historical files mounted under `data/raw/`, `python scripts/paper_pipeline.py --validate-archive` also compares regenerated arrays with those files. To summarize and plot the archive directly, run `python scripts/reproduce.py --archive` followed by `python scripts/figures.py --archive`. Both write under `build/`.
 
 [License](LICENSE)

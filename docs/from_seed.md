@@ -12,7 +12,7 @@ After installing the pinned requirements in a Python 3.12 environment, from the 
 
 The default configuration is `configs/development_population_01.json`. Outputs go to `build/from_seed/development_01/`. Paths are resolved relative to the script, so invoking the script by absolute path also works from another directory.
 
-The run generates 1,000 F2 individuals, all 25 developmental ages, all 50 measurements including pulse branches, and calibrated genome scans at nested sample sizes 100, 250, 500 and 1,000. Each scan uses 999 permutations with one maximum over markers × available, nonconstant measurements × ages. The final stage compares the regenerated values with the archived first population.
+The run generates 1,000 F2 individuals, all 25 developmental ages, all 50 measurements including pulse branches, and calibrated genome scans at nested sample sizes 100, 250, 500 and 1,000. Each scan uses 999 permutations with one maximum over markers × available, nonconstant measurements × ages. The final stage verifies required checkpoints and checks the independent extension observer. Add `--validate-archive` to compare regenerated values with historical arrays.
 
 Version 1 supports the frozen developmental protocol. Configuration values are documented and checked; this is not yet a general arbitrary-architecture interface. A different population can be configured by changing its population number and the corresponding population/subsampling/permutation seeds consistently. The full pipeline runs all 20 populations.
 
@@ -37,7 +37,7 @@ Re-run the same command to resume. Development and extension measurements checkp
 
 ## Separation of generation and validation
 
-Generation and mapping read only configuration and code, not archived observations, genotypes, selected indices, fitted results or thresholds. Archived data are loaded only by the final validation stage. In particular, the n=250 sample is regenerated from its original seed; the remaining individuals are shuffled by a separate deterministic stream to form the nested order.
+Generation and mapping read only configuration and code, not archived observations, genotypes, selected indices, fitted results or thresholds. Only the optional historical comparison reads archived data. In particular, the n=250 sample is regenerated from its original seed; the remaining individuals are shuffled by a separate deterministic stream to form the nested order.
 
 The implementation computes measurements for the whole 1,000-organism population before taking subsamples. This preserves the original acquisition-noise stream. The same draws are used at each age. Fixed-age measurements are unavailable before their specified age; cumulative and windowed readouts follow the frozen rules. Missing measurements remain NaN, and constant measurements contribute no test statistic.
 
@@ -51,7 +51,8 @@ Permutation order is seeded independently for each sample size. Full-precision L
 - `measurements.npz`: 1,000 × 25 × 50 measurement array plus IDs/times/order.
 - `mapping_n*.npz`: all marker scores, permutation maxima and causal-locus summaries.
 - `summary.csv`, `recovery.png`, `recovery.svg`: population-level results and a diagnostic plot; these are not the 20-population paper figure.
-- `validation.json`: comparisons and explicit numerical tolerances against frozen evidence.
+- `completion.json`: confirmation that required generation checkpoints and observer checks passed.
+- Optional `validation.json`: comparisons and explicit numerical tolerances against frozen evidence.
 
 ## Checkpoint tests
 

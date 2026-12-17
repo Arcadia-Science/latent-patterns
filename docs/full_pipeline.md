@@ -2,7 +2,7 @@
 
 ## One command
 
-After creating the Python 3.12 environment and installing `requirements.txt`:
+After creating the Python 3.12 environment and installing `requirements.lock.txt`:
 
 ```sh
 .venv/bin/python scripts/paper_pipeline.py --workers 6
@@ -44,11 +44,11 @@ The cohort runner expands the developmental configuration into the 20 population
 
 - Benchmark: use all 50 manuscript measurements; 49 vary. For each shared permutation take the maximum over those 49 genome-wide maxima. The archive retains individual maxima, allowing the archived-data path to make the same selection by measurement name. Its added assays start from the original float64 endpoint, whereas its baseline images use float32 fields. Dense history is a separately sampled numerical trajectory, as in the original workflow.
 - Development: each sample size uses a genome × measurement × age maximum, with its own seeded 999 permutations. Samples are nested, and the whole-population acquisition stream precedes subsampling.
-- Random panels: each panel uses the baseline 37 plus ideal 13 acquisition menu and its own genome-wide calibration. Within each population, center and standardize each measurement (SD below 1e-10 gives a zero column). For each distinct subset, retain singular values greater than 1e-8 times its own largest singular value. Reuse that subspace under row permutation. This handles nearly collinear ideal readouts without assuming that truncated subspaces are nested. The 200 shared orderings are Monte Carlo draws. To regenerate the compact reference counts directly from archived observations, run `python scripts/calibrate_ideal_panels.py`. It stores the number of permutation maxima at least as large as each causal-marker score in `evidence/panels/ideal/`; adjusted p = (1 + count) / 1000.
+- Random panels: each panel uses the baseline 37 plus ideal 13 acquisition menu and its own genome-wide calibration. Within each population, center and standardize each measurement (SD below 1e-10 gives a zero column). For each distinct subset, retain singular values greater than 1e-8 times its own largest singular value. Reuse that subspace under row permutation. This handles nearly collinear ideal readouts without assuming that truncated subspaces are nested. The 200 shared orderings are Monte Carlo draws. To regenerate the compact reference counts directly from archived observations, run `python scripts/calibrate_ideal_panels.py`. It writes under `build/archive_panel_calibration/` and stores the number of permutation maxima at least as large as each causal-marker score for each panel; adjusted p = (1 + count) / 1000.
 - Dv: genome × four primary tests in confirmation; genome × four background scales × four tests in the paired intervention. Noise-sensitivity add-ons are excluded from this runner.
 - Coarse-graining: genome × ten outcomes, including the two reaction-activity outcomes required to preserve the historical family. Mapping of omitted terms, grid offsets and spectral spacing are not launched. The coefficient decomposition and phenotype-only parameter predictor are included.
 
-Direct regression checks accompany mapping. Reference comparisons happen after regeneration; reference values never set seeds, selected individuals, fitted coefficients or thresholds. Numerical tolerances and observed discrepancies are written into each study's validation report. The Dv and panel experiments preserve their historical positivity-retry numerical adapter at the original kinetics; no alternative kinetics are fit here.
+Direct regression checks accompany mapping. Reference comparisons happen after regeneration; reference values never set seeds, selected individuals, fitted coefficients or thresholds. Optional historical comparisons record tolerances and discrepancies in study-level validation reports. The Dv and panel experiments preserve their historical positivity-retry numerical adapter at the original kinetics; no alternative kinetics are fit here.
 
 ## Outputs
 
@@ -60,10 +60,10 @@ Direct regression checks accompany mapping. Reference comparisons happen after r
 - `build/from_seed/paper/`: manuscript-facing CSV summaries and `paper_numbers.json`.
 - `build/from_seed/paper/figures/`: PNG, SVG and PDF scientific plots. Figure 2 remains author-created conceptual artwork.
 
-Use `python scripts/validation_status.py --require-complete` to check the study reports and `python scripts/compare_reproductions.py` to compare all 13 manuscript tables.
+Run `python scripts/validate.py` for independent validation against the frozen numbers and 13 tables in `reference/`. For optional historical array checks, mount the historical archive under `data/raw/`, run the full pipeline with `--validate-archive`, then use `python scripts/validation_status.py --require-complete` to inspect all 24 historical comparison reports.
 
 ## Storage and release boundaries
 
-The developmental run retains approximately 7 GB of molecular trajectories across 20 populations. Allow additional space for observations, calibrated scans, figures and temporary arrays; 10 GB free is a practical minimum for these generated outputs, in addition to the frozen archive and software environment. Per-population checkpoints make interrupted runs resumable. This estimate is not an automatic deletion policy: generated fields are retained for reuse.
+The developmental run retains approximately 7 GB of molecular trajectories across 20 populations. Allow additional space for observations, calibrated scans, figures and temporary arrays; 10 GB free is a practical minimum for these generated outputs, in addition to the software environment. Per-population checkpoints make interrupted runs resumable. This estimate is not an automatic deletion policy: generated fields are retained for reuse.
 
 Source code/configuration hashes and output checksums protect checkpoints from silent reuse after changes.

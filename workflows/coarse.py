@@ -13,19 +13,27 @@ LOCI=['a','b','Du','Dv','k','mu'];MARKERS=[29,239,449,659,834,964]
 def endpoint_population(rep):
  out=ROOT/f'build/from_seed/development_{rep:02}'
  from pipeline.run import digest
- if not (out/'completion.json').is_file():raise RuntimeError(f'Complete developmental population {rep} before coarse acquisition.')
+ completion=json.loads((out/'completion.json').read_text())
+ if completion['population']!=rep or not completion['checks']['extension_port_vs_frozen_observer']['passed']:
+  raise RuntimeError(f'Incomplete developmental population {rep}')
  stages=json.loads((out/'stages.json').read_text())
  def verify(key,path):
-  if stages.get(key,{}).get('files',{}).get(str(path.relative_to(out))) != digest(path):
+  expected=stages.get(key,{}).get('files',{}).get(str(path.relative_to(out)))
+  if not path.is_file() or expected != digest(path):
    raise RuntimeError(f'Invalid developmental checkpoint: {path}')
  verify('genetics',out/'genetics.npz')
- z=np.load(out/'genetics.npz');ix=z['subsample_order'][:250];F=np.empty((250,2,int(MASK.sum())),dtype=np.float32)
+ z=np.load(out/'genetics.npz');ix=z['subsample_order'][:250]
+ if len(np.unique(ix))!=250 or ix.min()<0 or ix.max()>=len(z['genotypes']):
+  raise ValueError(f'Invalid developmental subset for population {rep}')
+ F=np.empty((250,2,int(MASK.sum())),dtype=np.float32)
  covered=np.zeros(len(ix),int)
  for path in sorted((out/'fields').glob('*.npy')):
   lo,hi=map(int,path.stem.split('_'));use=np.flatnonzero((ix>=lo)&(ix<hi))
   verify(f'fields_{path.stem}',path)
+  chunk=np.load(path,mmap_mode='r')
+  if chunk.shape!=(hi-lo,25,2,40,40):raise ValueError(f'Invalid field dimensions: {path}')
   covered[use]+=1
-  if len(use):F[use]=np.load(path,mmap_mode='r')[ix[use]-lo,-1][:,:,MASK]
+  if len(use):F[use]=chunk[ix[use]-lo,-1][:,:,MASK]
  if not np.all(covered==1):raise RuntimeError(f'Incomplete or overlapping endpoint fields for population {rep}')
  return ix,z['genotypes'][ix],z['parameters'][ix],F.astype(float)
 

@@ -18,7 +18,8 @@ def main():
     cfg = json.loads((ROOT / 'configs/panel_recovery.json').read_text())
     raw = ROOT / 'data/raw/panels'
     orders = np.load(raw / 'orderings.npy')
-    out = ROOT / 'evidence/panels/ideal'
+    out = ROOT / 'build/archive_panel_calibration'
+    out.mkdir(parents=True, exist_ok=True)
     for arch in cfg['architectures']:
         for rep in range(cfg['replicates']):
             name = f"{arch['name']}_{rep}"
