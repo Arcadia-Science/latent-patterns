@@ -1,10 +1,18 @@
 # Setup and reproduction
 
-Use Python 3.12 and a C compiler available as `cc`. For this release branch, start with a fresh checkout.
+Use Python 3.12 and a C compiler available as `cc`. Start with a fresh checkout.
 
 ```sh
-git clone --branch release/self-contained https://github.com/Arcadia-Science/latent-patterns.git
+git clone https://github.com/Arcadia-Science/latent-patterns.git
 cd latent-patterns
+conda env create --file envs/dev.yml
+conda activate latent-patterns
+python scripts/verify.py
+```
+
+Alternatively, from the repository root, use a Python virtual environment and the same package lock:
+
+```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.lock.txt
