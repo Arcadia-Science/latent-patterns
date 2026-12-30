@@ -1,6 +1,6 @@
 # What makes a biological measurement informative?
 
-This repository contains the simulation and analysis code for *What makes a biological measurement informative?* We simulate reaction–diffusion patterns in F2 populations with known causal loci, then ask how assay choice, developmental timing, sample size, and spatial resolution affect which loci can be detected. The study also tests how well spatial measurements predict the underlying model parameters in held-out populations.
+This repository contains code accompanying 'Even simple biological systems defy simple rules for discovery'. These analyses use simulated F2 populations with known causal loci to test how measurement choice, developmental timing, sample size, and spatial resolution affect genetic discovery, and how accurately spatial measurements predict the parameters that govern pattern formation.
 
 ## Installation
 
